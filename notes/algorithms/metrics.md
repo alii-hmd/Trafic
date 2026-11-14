@@ -25,7 +25,7 @@ This project accumulates waiting directly:
 
     waiting_increment(t) = sum over vehicles with speed(t) <= 0.1 m/s of step_length
 
-A vehicle contributes one step of waiting while its speed stays at or below the halt threshold. The observation boundary is the set of incoming lanes listed in configs/intersection.yaml, so waiting is counted from the moment a vehicle enters an incoming lane until it leaves the observed area.
+A vehicle contributes one step of waiting while its speed stays at or below the halt threshold. Only vehicles on the incoming lanes listed in configs/intersection.yaml contribute. Arrival and departure accounting is separate and covers the whole network, so a trip is counted from insertion until removal.
 
 Consequence: this quantity is close to, but not identical to, the waiting time that SUMO writes to tripinfo. Both are reported so the difference stays visible.
 
@@ -39,8 +39,8 @@ Consequence: this quantity is close to, but not identical to, the waiting time t
 | co2_mg, co_mg, nox_mg, fuel_mg | lane rate summed over incoming lanes, multiplied by the step length | mg |
 | mean_halting_vehicles | mean of halted incoming vehicles per step | veh |
 | mean_vehicles_present | mean of vehicles on incoming lanes per step | veh |
-| arrived_vehicles | vehicles first seen on an incoming lane | veh |
-| departed_vehicles | vehicles that were seen and are no longer on an incoming lane | veh |
+| arrived_vehicles | vehicles first seen in the network | veh |
+| departed_vehicles | vehicles removed from the network | veh |
 | unfinished_vehicles | arrived minus departed at the end of the episode | veh |
 | throughput | departed vehicles per hour of simulated time | veh/h |
 | queue | mean_halting_vehicles, used as the queue proxy | veh |

@@ -12,8 +12,9 @@ waiting time while its speed stays below 0.1 m/s. TraCI getWaitingTime is not
 used because SUMO resets it whenever a vehicle moves, so its increment is not
 the waiting time gained during a step.
 
-Observation boundary: the incoming lanes of the intersection. A vehicle that
-leaves the observed area stops contributing from the following step.
+Observation boundary: emissions, waiting and presence cover the incoming lanes
+of the intersection. Arrival and departure accounting covers the whole network,
+so a trip is counted from insertion until the vehicle is removed.
 """
 
 from __future__ import annotations

@@ -15,7 +15,7 @@ One row per simulation step. Row count equals the number of simulated seconds at
 | co_mg | float | mg | CO emitted during the step |
 | nox_mg | float | mg | NOx emitted during the step |
 | halting_vehicles | int | veh | incoming vehicles at or below 0.1 m/s |
-| vehicles_present | int | veh | all vehicles in the network at the end of the step |
+| vehicles_present | int | veh | vehicles on the incoming lanes at the end of the step |
 
 Column values are per step, not cumulative. Cumulative values are recomputed by summation when needed.
 
@@ -35,8 +35,8 @@ Column values are per step, not cumulative. Cumulative values are recomputed by 
 | metrics.nox_total_mg | float | mg | episode NOx |
 | metrics.mean_halting_vehicles | float | veh | mean queue proxy |
 | metrics.mean_vehicles_present | float | veh | mean occupancy of incoming lanes |
-| metrics.arrived_vehicles | int | veh | vehicles that entered an incoming lane |
-| metrics.departed_vehicles | int | veh | vehicles that left the observed area |
+| metrics.arrived_vehicles | int | veh | vehicles first seen in the network |
+| metrics.departed_vehicles | int | veh | vehicles removed from the network |
 | metrics.unfinished_vehicles | int | veh | arrived minus departed |
 | metrics.mean_waiting_s_per_arrival | float | s/veh | waiting total divided by arrivals |
 | provenance.sumocfg | str | path | configuration used for the run |

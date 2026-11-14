@@ -81,6 +81,7 @@ def run_episode(
     ]
 
     metrics = EpisodeMetrics(step_length_s)
+    incoming_lane_set = set(incoming_lanes)
     started = time.monotonic()
 
     traci.start(command)
@@ -92,8 +93,13 @@ def run_episode(
             traci.simulationStep()
             now = traci.simulation.getTime()
             vehicle_ids = traci.vehicle.getIDList()
+            observed_ids = [
+                vehicle
+                for vehicle in vehicle_ids
+                if traci.vehicle.getLaneID(vehicle) in incoming_lane_set
+            ]
             speeds = {
-                vehicle: traci.vehicle.getSpeed(vehicle) for vehicle in vehicle_ids
+                vehicle: traci.vehicle.getSpeed(vehicle) for vehicle in observed_ids
             }
             waiting_increment, halting = halted_waiting_increment(
                 speeds, step_length_s
@@ -114,7 +120,7 @@ def run_episode(
                 co_rate_mg_s=rates["co"],
                 nox_rate_mg_s=rates["nox"],
                 halting_vehicles=halting,
-                vehicles_present=len(vehicle_ids),
+                vehicles_present=len(observed_ids),
             )
             metrics.observe_vehicles(vehicle_ids)
     finally:

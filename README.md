@@ -53,6 +53,8 @@ results/              small tables and figures
 
 `sumo/isolated` defines the network and demand. `src/evaluation/runner.py` drives a SUMO episode and writes per-step telemetry plus an episode summary under `results/`. `src/evaluation/metrics.py` owns metric semantics and is the only place where units are converted.
 
+The full layer map, component contracts and coding conventions are in [`notes/architecture.md`](notes/architecture.md).
+
 ## Reproducibility rules
 
 - Every run writes a configuration hash, SUMO version and seed into its manifest entry.

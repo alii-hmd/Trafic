@@ -22,9 +22,11 @@ The system build v1_28_0+0483 produced identical metrics and file hashes, so mov
 | Quantity | Value |
 | --- | --- |
 | Vehicles inserted | 304 |
-| Arrived on incoming lanes | 304 |
+| Arrived in the network | 304 |
 | Departed | 292 |
 | Unfinished at 900 s | 12 |
+
+Arrivals and departures cover the whole network. Emissions, waiting and presence cover the eight incoming lanes.
 
 The 12 unfinished vehicles match the running count reported by SUMO at the end of the episode, so the accounting is consistent.
 
@@ -32,10 +34,10 @@ The 12 unfinished vehicles match the running count reported by SUMO at the end o
 
 | Metric | Value | Unit |
 | --- | --- | --- |
-| Waiting time, episode total | 3854.0 | s |
-| Mean waiting per arrival | 12.68 | s/veh |
-| Mean halted incoming vehicles | 4.28 | veh |
-| Mean incoming vehicles present | 13.81 | veh |
+| Waiting time, episode total | 3692.0 | s |
+| Mean waiting per arrival | 12.14 | s/veh |
+| Mean halted incoming vehicles | 4.10 | veh |
+| Mean incoming vehicles present | 8.90 | veh |
 | Throughput | 1168 | veh/h |
 | CO2 | 14.305 | kg |
 | CO | 41.172 | g |

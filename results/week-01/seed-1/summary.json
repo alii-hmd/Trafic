@@ -1,21 +1,21 @@
 {
   "out_dir": "/home/amine/thesis-1/results/week-01/seed-1",
-  "wall_clock_s": 2.605892359999416,
+  "wall_clock_s": 2.5779966600021,
   "metrics": {
     "step_length_s": 1.0,
     "steps": 900,
     "simulated_s": 900.0,
-    "waiting_total_s": 3854.0,
+    "waiting_total_s": 3692.0,
     "co2_total_mg": 14304881.919017568,
     "fuel_total_mg": 4637495.86148622,
     "co_total_mg": 41172.29156217831,
     "nox_total_mg": 5240.621436451949,
-    "mean_halting_vehicles": 4.282222222222222,
-    "mean_vehicles_present": 13.805555555555555,
+    "mean_halting_vehicles": 4.102222222222222,
+    "mean_vehicles_present": 8.903333333333334,
     "arrived_vehicles": 304,
     "departed_vehicles": 292,
     "unfinished_vehicles": 12,
-    "mean_waiting_s_per_arrival": 12.677631578947368
+    "mean_waiting_s_per_arrival": 12.144736842105264
   },
   "provenance": {
     "sumocfg": "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",

@@ -37,19 +37,19 @@ This demand is a fixture for the environment check. The four evaluation scenario
 
 ## 4.4 Baseline measurement
 
-The baseline run uses seed 1 and the fixed program above. Metrics are collected through TraCI on the eight incoming lanes and exported per step.
+The baseline run uses seed 1 and the fixed program above. Emissions, waiting and vehicle presence are sampled through TraCI on the eight incoming lanes. Arrivals and departures are counted over the whole network, so a trip is recorded until the vehicle leaves the simulation.
 
 | Quantity | Value |
 | --- | --- |
 | Vehicles inserted | 304 |
-| Arrived on incoming lanes | 304 |
+| Arrived in the network | 304 |
 | Departed | 292 |
 | Unfinished at the end of the episode | 12 |
 | Throughput | 1168 veh/h |
-| Waiting time, episode total | 3854.0 s |
-| Mean waiting per arrival | 12.68 s |
-| Mean halted incoming vehicles | 4.28 |
-| Mean incoming vehicles present | 13.81 |
+| Waiting time, episode total | 3692.0 s |
+| Mean waiting per arrival | 12.14 s |
+| Mean halted incoming vehicles | 4.10 |
+| Mean incoming vehicles present | 8.90 |
 | CO2 | 14.305 kg |
 | Fuel | 4.637 kg |
 | CO | 41.172 g |
