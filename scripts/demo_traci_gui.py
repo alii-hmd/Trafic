@@ -23,6 +23,56 @@ def has_display() -> bool:
     return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 
+def run_demo(
+    sumocfg: str,
+    seed: int = 1,
+    steps: int = 300,
+    delay_ms: int = 50,
+    window_size: str | None = None,
+) -> int:
+    """Run one GUI episode and print the resulting counters."""
+    if not has_display():
+        print(
+            "no graphical display found, set DISPLAY or WAYLAND_DISPLAY, "
+            "or use scripts/demo_traci.py for the headless session",
+            file=sys.stderr,
+        )
+        return 1
+
+    add_tools_to_path()
+    import traci
+
+    command = [
+        require_binary("sumo-gui"),
+        "-c", sumocfg,
+        "--seed", str(seed),
+        "--no-step-log", "true",
+        "--start", "true",
+        "--delay", str(delay_ms),
+        "--end", str(steps),
+        "--quit-on-end", "true",
+    ]
+    if window_size:
+        command.extend(["--window-size", window_size])
+
+    report: dict[str, object] = {"command": command}
+    traci.start(command)
+    try:
+        report["start_time"] = traci.simulation.getTime()
+        for _ in range(steps):
+            traci.simulationStep()
+        report["end_time"] = traci.simulation.getTime()
+        report["steps_advanced"] = steps
+        report["vehicles"] = len(traci.vehicle.getIDList())
+        report["loaded_vehicles"] = traci.simulation.getLoadedNumber()
+        report["tls_phase"] = traci.trafficlight.getPhase("center")
+    finally:
+        traci.close(wait=False)
+    report["closed_cleanly"] = True
+    print(json.dumps(report, indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -37,45 +87,19 @@ def main() -> int:
         default=50,
         help="pause between simulation steps in milliseconds",
     )
+    parser.add_argument(
+        "--window-size",
+        default=None,
+        help="window size as width,height in pixels",
+    )
     args = parser.parse_args()
-
-    if not has_display():
-        print(
-            "no graphical display found, set DISPLAY or WAYLAND_DISPLAY, "
-            "or use scripts/demo_traci.py for the headless session",
-            file=sys.stderr,
-        )
-        return 1
-
-    add_tools_to_path()
-    import traci
-
-    command = [
-        require_binary("sumo-gui"),
-        "-c", args.sumocfg,
-        "--seed", str(args.seed),
-        "--no-step-log", "true",
-        "--start", "true",
-        "--delay", str(args.delay_ms),
-        "--end", str(args.steps),
-        "--quit-on-end", "true",
-    ]
-    report: dict[str, object] = {"command": command}
-    traci.start(command)
-    try:
-        report["start_time"] = traci.simulation.getTime()
-        for _ in range(args.steps):
-            traci.simulationStep()
-        report["end_time"] = traci.simulation.getTime()
-        report["steps_advanced"] = args.steps
-        report["vehicles"] = len(traci.vehicle.getIDList())
-        report["loaded_vehicles"] = traci.simulation.getLoadedNumber()
-        report["tls_phase"] = traci.trafficlight.getPhase("center")
-    finally:
-        traci.close(wait=False)
-    report["closed_cleanly"] = True
-    print(json.dumps(report, indent=2))
-    return 0
+    return run_demo(
+        sumocfg=args.sumocfg,
+        seed=args.seed,
+        steps=args.steps,
+        delay_ms=args.delay_ms,
+        window_size=args.window_size,
+    )
 
 
 if __name__ == "__main__":

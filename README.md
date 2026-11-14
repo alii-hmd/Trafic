@@ -27,6 +27,8 @@ python scripts/check_sumo.py                  # environment report
 python sumo/isolated/build_network.py         # rebuild sumo/isolated/intersection.net.xml
 python scripts/demo_traci.py                  # 100 step headless session
 python scripts/demo_traci_gui.py              # 300 step session in sumo-gui
+python scripts/demo_traci_gui_slow.py         # 150 step slow session in a small window
+python scripts/demo_traci_gui_large.py        # 600 step session in a large window
 python scripts/trace_signal_program.py        # verify the fixed phase program
 python scripts/run_baseline.py                # fixed-program baseline episode
 python -m pytest                              # unit tests
