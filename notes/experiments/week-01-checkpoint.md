@@ -14,6 +14,7 @@ Passed on the declared scope of week 1. The environment runs, the fixed program 
 | --- | --- | --- |
 | Environment report | `.venv/bin/python scripts/check_sumo.py` | exit 0, all binaries and modules present, log in notes/experiments/logs/check_sumo.log |
 | TraCI session | `.venv/bin/python scripts/demo_traci.py --steps 100 --seed 1` | 100 steps from 0 to 100 s, closed cleanly, log in notes/experiments/logs/demo_traci.log |
+| GUI session | `.venv/bin/python scripts/demo_traci_gui.py --steps 300 --seed 1` | 300 steps from 0 to 300 s in sumo-gui, window closed at the end, log in notes/experiments/logs/demo_traci_gui.log |
 | Signal program | `.venv/bin/python scripts/trace_signal_program.py --duration 300` | 3 cycles, order and durations match, log in notes/experiments/logs/signal_trace.log |
 | Baseline run | `.venv/bin/python scripts/run_baseline.py --seed 1` | 900 steps, 304 arrived, 292 departed, 12 unfinished, log in notes/experiments/logs/baseline_seed-1.log |
 | Unit tests | `.venv/bin/python -m pytest` | 14 passed |
@@ -25,6 +26,7 @@ Passed on the declared scope of week 1. The environment runs, the fixed program 
 | Pinned dependencies | requirements.txt, requirements-dev.txt, requirements-train.txt |
 | Environment check | scripts/check_sumo.py |
 | TraCI demo | scripts/demo_traci.py |
+| GUI demo | scripts/demo_traci_gui.py |
 | Network sources | sumo/isolated/intersection.nod.xml, intersection.edg.xml, intersection.tll.xml |
 | Network build | sumo/isolated/build_network.py, intersection.net.xml |
 | Demand | sumo/isolated/routes.rou.xml, intersection.sumocfg |

@@ -1,0 +1,27 @@
+ Retrying in 1 seconds
+{
+  "command": [
+    "/usr/bin/sumo-gui",
+    "-c",
+    "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
+    "--seed",
+    "1",
+    "--no-step-log",
+    "true",
+    "--start",
+    "true",
+    "--delay",
+    "50",
+    "--end",
+    "300",
+    "--quit-on-end",
+    "true"
+  ],
+  "start_time": 0.0,
+  "end_time": 300.0,
+  "steps_advanced": 300,
+  "vehicles": 16,
+  "loaded_vehicles": 0,
+  "tls_phase": 0,
+  "closed_cleanly": true
+}
