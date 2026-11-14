@@ -11,9 +11,11 @@ Fixed signal program, nominal demand, one seed. The purpose is to prove that the
 | Demand | sumo/isolated/routes.rou.xml, 300 veh/h per arm, 900 s |
 | Controller | fixed program thesis, 94 s cycle, phases 42, 3, 2, 42, 3, 2 |
 | Seed | 1 |
-| SUMO | v1_28_0+0483-32b8df574b9 |
+| SUMO | 1.28.0, eclipse-sumo wheel |
 | Artificial time to teleport | disabled |
 | Output | results/week-01/seed-1/ |
+
+The system build v1_28_0+0483 produced identical metrics and file hashes, so moving to the wheel changed only the recorded version string, not the result.
 
 ## Counts
 

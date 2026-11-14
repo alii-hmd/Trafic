@@ -1,6 +1,6 @@
 {
   "out_dir": "/home/amine/thesis-1/results/week-01/seed-1",
-  "wall_clock_s": 2.8948321679999935,
+  "wall_clock_s": 2.605892359999416,
   "metrics": {
     "step_length_s": 1.0,
     "steps": 900,
@@ -20,7 +20,7 @@
   "provenance": {
     "sumocfg": "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
     "seed": 1,
-    "sumo_version": "Eclipse SUMO sumo v1_28_0+0483-32b8df574b9",
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
     "files_sha256": {
       "intersection.sumocfg": "241c21a2b12541da34eb0131629b7688ea42cd449101752518b5038b996d97d5",
       "intersection.net.xml": "3b6e75fde1bec27eea45b28dc574aef503187145c8f2d81c89f0e0163998519b",

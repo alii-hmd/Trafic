@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
 import sys
 from pathlib import Path
@@ -21,9 +22,17 @@ FILES = (
 )
 
 
+def package_version() -> str | None:
+    try:
+        return importlib.metadata.version("eclipse-sumo")
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
 def main() -> int:
     report: dict[str, object] = {
         "python": sys.version.split()[0],
+        "sumo_package": package_version(),
         "sumo_home": None,
         "binaries": {},
         "python_modules": {},
@@ -51,7 +60,8 @@ def main() -> int:
     for name in ("traci", "sumolib"):
         try:
             module = __import__(name)
-            modules[name] = getattr(module, "__version__", "import ok")
+            version = getattr(module, "__version__", None)
+            modules[name] = version if version and version != "0.0.0" else "import ok"
         except ImportError as exc:
             modules[name] = None
             failures.append(f"{name}: {exc}")

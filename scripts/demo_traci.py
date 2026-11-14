@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.sumo_env import add_tools_to_path  # noqa: E402
+from src.sumo_env import add_tools_to_path, binary_path  # noqa: E402
 
 
 def main() -> int:
@@ -32,7 +32,7 @@ def main() -> int:
     import traci
 
     command = [
-        "sumo",
+        binary_path("sumo"),
         "-c", args.sumocfg,
         "--seed", str(args.seed),
         "--no-step-log", "true",

@@ -4,11 +4,11 @@ Draft of the sections that can be written from measured artifacts. Later section
 
 ## 4.1 Software environment
 
-All experiments run on a single Linux workstation with Python 3.14.9 and Eclipse SUMO 1.28.0 (build v1_28_0+0483). TraCI and sumolib are the versions shipped with that SUMO build, 1.28.0.post483. Traffic control code uses NumPy 2.5.4, pandas 2.3.3, PyYAML 6.0.3 and matplotlib 3.11.2. The actor-critic implementation uses PyTorch 2.15.0.
+All experiments run in a pinned Python environment with Python 3.14.9 and Eclipse SUMO 1.28.0. SUMO is installed from the `eclipse-sumo` wheel, which ships the simulation binaries and the Python tools for Linux, macOS and Windows. Traffic control code uses NumPy 2.5.4, pandas 2.3.3, PyYAML 6.0.3 and matplotlib 3.11.2. The actor-critic implementation uses PyTorch 2.15.0.
 
-Python dependencies are pinned in three files. requirements.txt holds the analysis stack, requirements-dev.txt adds pytest 9.2.0, and requirements-train.txt adds PyTorch. The SUMO Python tools are not installed from PyPI; they are imported from the SUMO installation, which is located through the SUMO_HOME environment variable.
+Python dependencies are pinned in three files. requirements.txt holds the analysis stack and the `eclipse-sumo` and `sumo-data` wheels, requirements-dev.txt adds pytest 9.2.0, and requirements-train.txt adds PyTorch. `src/sumo_env.py` resolves the wheel at runtime and adds its tools directory to the module path, so neither `SUMO_HOME` nor `PYTHONPATH` has to be set by hand. When the wheel is absent, an existing SUMO installation is used through `SUMO_HOME` or the system path.
 
-The environment is checked by a script rather than by inspection. scripts/check_sumo.py verifies SUMO_HOME, the four SUMO binaries, the import of traci and sumolib, and the presence of the network, route and configuration files, and exits with a non zero status if any check fails.
+The environment is checked by a script rather than by inspection. `scripts/check_sumo.py` verifies the installed wheel version, the SUMO home, the four SUMO binaries, the import of traci and sumolib, and the presence of the network, route and configuration files, and exits with a non zero status if any check fails. The same command runs on Linux, macOS and Windows.
 
 ## 4.2 Intersection and signal program
 
@@ -63,4 +63,4 @@ The ratio of total CO2 mass to total fuel mass is 3.085. The value is consistent
 
 Each run writes per step telemetry and an episode summary. The summary records the seed, the SUMO version and the SHA-256 hash of the configuration, the network and the route file. Every table in this chapter can be regenerated from the repository with three commands: one to check the environment, one to rebuild the network and one to rerun the baseline.
 
-Raw per step files are small at this network size and are kept in the repository. Larger raw outputs from the main experiment are excluded from Git and referenced through the run manifest.
+Raw per step files are small at this network size and are kept in the repository. Larger raw outputs from the main experiment are excluded from Git and referenced through the run manifest. Because SUMO comes from the wheel, the same three commands run unchanged on Linux, macOS and Windows.

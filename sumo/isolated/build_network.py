@@ -9,20 +9,22 @@ checked file depends only on the sources.
 
 from __future__ import annotations
 
-import os
-import shutil
 import subprocess
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-NETCONVERT = shutil.which("netconvert")
-OUTPUT = os.path.join(HERE, "intersection.net.xml")
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.sumo_env import binary_path  # noqa: E402
+
+OUTPUT = HERE / "intersection.net.xml"
 
 
-def strip_build_header(path: str) -> None:
+def strip_build_header(path: Path) -> None:
     """Remove the netconvert generation comment from the output file."""
-    with open(path, encoding="utf-8") as handle:
-        text = handle.read()
+    text = path.read_text(encoding="utf-8")
     start = text.find("<!-- generated on")
     if start == -1:
         return
@@ -30,20 +32,16 @@ def strip_build_header(path: str) -> None:
     if end == -1:
         raise RuntimeError("unterminated generation comment in network file")
     cleaned = text[:start] + text[end + len("-->") :].lstrip("\n")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(cleaned)
+    path.write_text(cleaned, encoding="utf-8")
 
 
 def main() -> int:
-    if NETCONVERT is None:
-        print("netconvert not found on PATH", file=sys.stderr)
-        return 1
     command = [
-        NETCONVERT,
-        "--node-files", os.path.join(HERE, "intersection.nod.xml"),
-        "--edge-files", os.path.join(HERE, "intersection.edg.xml"),
-        "--tllogic-files", os.path.join(HERE, "intersection.tll.xml"),
-        "--output-file", OUTPUT,
+        binary_path("netconvert"),
+        "--node-files", str(HERE / "intersection.nod.xml"),
+        "--edge-files", str(HERE / "intersection.edg.xml"),
+        "--tllogic-files", str(HERE / "intersection.tll.xml"),
+        "--output-file", str(OUTPUT),
         "--no-turnarounds", "true",
         "--tls.default-type", "static",
         "--tls.guess", "false",

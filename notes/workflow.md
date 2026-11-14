@@ -62,4 +62,5 @@ One dated group is one parent issue. Checklist entries inside the body follow th
 
 - Small tables and figures are committed under results/. Raw outputs stay outside Git under results/raw/.
 - Every run records seed, SUMO version and file hashes in summary.json.
+- SUMO comes from the pinned eclipse-sumo wheel, so no system installation is required.
 - Metric semantics are defined once in notes/algorithms/metrics.md and implemented once in src/evaluation/metrics.py.

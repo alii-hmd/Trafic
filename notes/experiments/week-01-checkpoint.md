@@ -49,17 +49,21 @@ Passed on the declared scope of week 1. The environment runs, the fixed program 
 | Item | Value |
 | --- | --- |
 | Python | 3.14.9 |
-| SUMO, netconvert, duarouter | v1_28_0+0483-32b8df574b9 |
-| TraCI and sumolib | 1.28.0.post483 |
+| SUMO package | eclipse-sumo 1.28.0, sumo-data 1.28.0 |
+| SUMO, netconvert, duarouter | 1.28.0 from the wheel |
+| TraCI and sumolib | bundled with the wheel, sumolib 1.28.0 |
 | NumPy, pandas, PyYAML, matplotlib | 2.5.4, 2.3.3, 6.0.3, 3.11.2 |
 | pytest | 9.2.0 |
 | torch | pinned to 2.15.0, installed in week 2 |
+
+The environment comes from the pinned wheel, so the same commands run on Linux, macOS and Windows without a system SUMO installation.
 
 ## Open items
 
 | Item | Severity | Action |
 | --- | --- | --- |
 | SUMO prints one retry message while the TraCI connection closes | non blocking | exit code is 0 and summary.json is written; keep the message in the log and recheck during the week 7 reproducibility audit |
+| The wheel sumo-gui prints fontconfig diagnostics on this workstation | non blocking | the window opens, runs and closes with exit 0; recheck during the week 7 reproducibility audit |
 | Saturation flow 1800 veh/h and lost time 12 s are placeholders | blocking for final results, not for week 1 | calibrate on the designated calibration run before the main experiment |
 | Waiting metric differs from SUMO tripinfo waiting time | non blocking | both are reported, the definition is fixed in notes/algorithms/metrics.md |
 | Webster plan is not yet applied to the live program | expected | integration starts on 21 November with the MDP and safety state machine |

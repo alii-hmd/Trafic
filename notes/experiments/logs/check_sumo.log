@@ -1,15 +1,16 @@
 {
   "python": "3.14.9",
-  "sumo_home": "/usr/share/sumo",
+  "sumo_package": "1.28.0",
+  "sumo_home": "/home/amine/thesis-1/.venv/lib/python3.14/site-packages/sumo",
   "binaries": {
-    "sumo": "Eclipse SUMO sumo v1_28_0+0483-32b8df574b9",
-    "sumo-gui": "Eclipse SUMO GUI v1_28_0+0483-32b8df574b9",
-    "netconvert": "Eclipse SUMO netconvert v1_28_0+0483-32b8df574b9",
-    "duarouter": "Eclipse SUMO duarouter v1_28_0+0483-32b8df574b9"
+    "sumo": "Eclipse SUMO sumo 1.28.0",
+    "sumo-gui": "Eclipse SUMO GUI 1.28.0",
+    "netconvert": "Eclipse SUMO netconvert 1.28.0",
+    "duarouter": "Eclipse SUMO duarouter 1.28.0"
   },
   "python_modules": {
-    "traci": "1.28.0.post483",
-    "sumolib": "1.28.0.post483"
+    "traci": "import ok",
+    "sumolib": "1.28.0"
   },
   "files": {
     "sumo/isolated/intersection.net.xml": true,

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Sequence
 
 from src.evaluation.metrics import EpisodeMetrics, halted_waiting_increment
-from src.sumo_env import add_tools_to_path, binary_version
+from src.sumo_env import add_tools_to_path, binary_path, binary_version
 
 CSV_FIELDS = [
     "time_s",
@@ -62,7 +62,7 @@ def run_episode(
     incoming_lanes: Sequence[str],
     seed: int = 1,
     step_length_s: float = 1.0,
-    sumo_binary: str = "sumo",
+    sumo_binary: str | None = None,
 ) -> dict[str, object]:
     """Run one episode headless and write steps.csv and summary.json."""
     add_tools_to_path()
@@ -72,8 +72,9 @@ def run_episode(
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    binary = sumo_binary or binary_path("sumo")
     command = [
-        sumo_binary,
+        binary,
         "-c", str(sumocfg),
         "--seed", str(seed),
         "--no-step-log", "true",
@@ -131,7 +132,7 @@ def run_episode(
         "out_dir": str(out_dir),
         "wall_clock_s": wall_clock_s,
         "metrics": metrics.summary(),
-        "provenance": _provenance(sumocfg, seed, sumo_binary),
+        "provenance": _provenance(sumocfg, seed, binary),
         "incoming_lanes": list(incoming_lanes),
         "step_length_s": step_length_s,
     }

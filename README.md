@@ -14,11 +14,10 @@ Schedule and task tracking live in GitHub issues. Weekly milestones carry the de
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-export SUMO_HOME=/usr/share/sumo
 python scripts/check_sumo.py
 ```
 
-SUMO 1.28.0 is required. `scripts/check_sumo.py` adds `$SUMO_HOME/tools` to the module path, so `PYTHONPATH` does not need to be set by hand.
+SUMO 1.28.0 comes from the `eclipse-sumo` wheel pinned in `requirements.txt`, so no system SUMO is needed. The wheel ships the binaries and the Python tools for Linux, macOS and Windows, and `src/sumo_env.py` uses them by default. Prebuilt wheels cover Linux x86_64, Linux arm64, macOS arm64 and Windows x86_64. An existing SUMO installation is used through `SUMO_HOME` only when the wheel is absent.
 
 ## Commands
 

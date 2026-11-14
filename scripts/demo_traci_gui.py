@@ -16,10 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.sumo_env import add_tools_to_path, require_binary  # noqa: E402
+from src.sumo_env import add_tools_to_path, binary_path  # noqa: E402
 
 
 def has_display() -> bool:
+    if os.name == "nt":
+        return True
     return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 
@@ -43,7 +45,7 @@ def run_demo(
     import traci
 
     command = [
-        require_binary("sumo-gui"),
+        binary_path("sumo-gui"),
         "-c", sumocfg,
         "--seed", str(seed),
         "--no-step-log", "true",
