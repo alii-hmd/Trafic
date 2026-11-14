@@ -1,0 +1,22 @@
+{
+  "python": "3.14.9",
+  "sumo_home": "/usr/share/sumo",
+  "binaries": {
+    "sumo": "Eclipse SUMO sumo v1_28_0+0483-32b8df574b9",
+    "sumo-gui": "Eclipse SUMO GUI v1_28_0+0483-32b8df574b9",
+    "netconvert": "Eclipse SUMO netconvert v1_28_0+0483-32b8df574b9",
+    "duarouter": "Eclipse SUMO duarouter v1_28_0+0483-32b8df574b9"
+  },
+  "python_modules": {
+    "traci": "1.28.0.post483",
+    "sumolib": "1.28.0.post483"
+  },
+  "files": {
+    "sumo/isolated/intersection.net.xml": true,
+    "sumo/isolated/routes.rou.xml": true,
+    "sumo/isolated/intersection.sumocfg": true,
+    "configs/intersection.yaml": true
+  },
+  "ok": true,
+  "failures": []
+}

@@ -1,0 +1,83 @@
+# Network and signal program for the isolated four-arm intersection.
+# Values are taken from sumo/isolated/intersection.net.xml and intersection.tll.xml.
+# Rebuild the network and re-check this file whenever those sources change.
+
+network:
+  net_file: sumo/isolated/intersection.net.xml
+  route_file: sumo/isolated/routes.rou.xml
+  sumocfg: sumo/isolated/intersection.sumocfg
+  junction: center
+  lanes_per_arm: 2
+  lane_length_m: 139.60
+  lane_speed_m_s: 13.89
+  vehicle_length_m: 4.5
+  vehicle_min_gap_m: 2.5
+  incoming_lanes:
+    north: [north_in_0, north_in_1]
+    east: [east_in_0, east_in_1]
+    south: [south_in_0, south_in_1]
+    west: [west_in_0, west_in_1]
+  outgoing_edges:
+    north: north_out
+    east: east_out
+    south: south_out
+    west: west_out
+
+signal:
+  tls_id: center
+  program_id: thesis
+  cycle_s: 94
+  phases:
+    - index: 0
+      name: NS_GREEN
+      state: "GGGgrrrrGGGgrrrr"
+      duration_s: 42
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 1
+      name: NS_YELLOW
+      state: "yyyyrrrryyyyrrrr"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 2
+      name: ALL_RED_NS_EW
+      state: "rrrrrrrrrrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+    - index: 3
+      name: EW_GREEN
+      state: "rrrrGGGgrrrrGGGg"
+      duration_s: 42
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 4
+      name: EW_YELLOW
+      state: "rrrryyyyrrrryyyy"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 5
+      name: ALL_RED_EW_NS
+      state: "rrrrrrrrrrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+  legal_transitions:
+    - [0, 1]
+    - [1, 2]
+    - [2, 3]
+    - [3, 4]
+    - [4, 5]
+    - [5, 0]
+  safety:
+    min_green_s: 7
+    yellow_s: 3
+    all_red_s: 2
+  link_index_order:
+    north: [0, 1, 2, 3]
+    east: [4, 5, 6, 7]
+    south: [8, 9, 10, 11]
+    west: [12, 13, 14, 15]
+  permissive_links: [3, 11, 15]

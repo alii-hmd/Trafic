@@ -1,0 +1,41 @@
+{
+  "out_dir": "/home/amine/thesis-1/results/week-01/seed-1",
+  "wall_clock_s": 2.5528233369986992,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 3622.0,
+    "co2_total_mg": 14304881.919017568,
+    "fuel_total_ml": 4637495.86148622,
+    "co_total_mg": 41172.29156217831,
+    "nox_total_mg": 5240.621436451949,
+    "mean_halting_vehicles": 4.282222222222222,
+    "mean_vehicles_present": 13.805555555555555,
+    "arrived_vehicles": 304,
+    "departed_vehicles": 292,
+    "unfinished_vehicles": 12,
+    "mean_waiting_s_per_arrival": 11.914473684210526
+  },
+  "provenance": {
+    "sumocfg": "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo v1_28_0+0483-32b8df574b9",
+    "files_sha256": {
+      "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg": "241c21a2b12541da34eb0131629b7688ea42cd449101752518b5038b996d97d5",
+      "/home/amine/thesis-1/sumo/isolated/intersection.net.xml": "1ce6e21e2786c22adfcc37efac609b5e1091faea549071173bf75a76429370bb",
+      "/home/amine/thesis-1/sumo/isolated/routes.rou.xml": "16297d4a690f1625fd3e939c1af5ddeb64b7238d43001855eb185ed7fee4b375"
+    }
+  },
+  "incoming_lanes": [
+    "north_in_0",
+    "north_in_1",
+    "east_in_0",
+    "east_in_1",
+    "south_in_0",
+    "south_in_1",
+    "west_in_0",
+    "west_in_1"
+  ],
+  "step_length_s": 1.0
+}
