@@ -1,17 +1,19 @@
 """Metric accumulation for one evaluation episode.
 
-Units follow the TraCI lane API in SUMO 1.28.0:
+Units are taken from the TraCI docstrings of the installed SUMO 1.28.0:
 
     getCO2Emission, getCOEmission, getNOxEmission  mg/s
-    getFuelConsumption                            ml/s
-    getWaitingTime                                cumulative seconds per vehicle
+    getFuelConsumption                            mg/s
+    getSpeed                                      m/s
 
-Rates are integrated over the step length. Waiting time enters as a per vehicle
-increment, never as a cumulative value.
+Rates are integrated over the step length. Waiting time is accumulated here as
+an increment per step: a vehicle waiting on an incoming lane adds one step of
+waiting time while its speed stays below 0.1 m/s. TraCI getWaitingTime is not
+used because SUMO resets it whenever a vehicle moves, so its increment is not
+the waiting time gained during a step.
 
 Observation boundary: the incoming lanes of the intersection. A vehicle that
-leaves the observed area stops contributing from the following step. Waiting is
-measured from the moment a vehicle enters an incoming lane.
+leaves the observed area stops contributing from the following step.
 """
 
 from __future__ import annotations
@@ -19,33 +21,38 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Iterable
 
+HALT_SPEED_M_S = 0.1
+
 
 @dataclass(frozen=True)
 class StepMetrics:
     time_s: float
     waiting_increment_s: float
     co2_mg: float
-    fuel_ml: float
+    fuel_mg: float
     co_mg: float
     nox_mg: float
     halting_vehicles: int
     vehicles_present: int
 
 
-def incremental_waiting(
-    previous: dict[str, float], current: dict[str, float]
-) -> float:
-    """Sum of per vehicle waiting time gained since the previous step.
+def halted_waiting_increment(
+    speeds: dict[str, float], step_length_s: float, threshold_m_s: float = HALT_SPEED_M_S
+) -> tuple[float, int]:
+    """Return waiting time added this step and the number of halted vehicles.
 
-    Vehicles unseen before contribute their full current waiting time, which is
-    zero on the step they appear on an incoming lane.
+    A vehicle contributes only while its speed is below the threshold, which is
+    the same condition SUMO uses for its own waiting time definition.
     """
-    total = 0.0
-    for vehicle, value in current.items():
-        if value < 0:
-            raise ValueError(f"waiting time for {vehicle} is negative")
-        total += value - previous.get(vehicle, 0.0)
-    return max(total, 0.0)
+    if step_length_s <= 0:
+        raise ValueError("step_length_s must be positive")
+    halted = 0
+    for vehicle, speed in speeds.items():
+        if speed < 0:
+            raise ValueError(f"speed for {vehicle} is negative")
+        if speed <= threshold_m_s:
+            halted += 1
+    return halted * step_length_s, halted
 
 
 class EpisodeMetrics:
@@ -65,7 +72,7 @@ class EpisodeMetrics:
         time_s: float,
         waiting_increment_s: float,
         co2_rate_mg_s: float,
-        fuel_rate_ml_s: float,
+        fuel_rate_mg_s: float,
         co_rate_mg_s: float = 0.0,
         nox_rate_mg_s: float = 0.0,
         halting_vehicles: int = 0,
@@ -74,7 +81,7 @@ class EpisodeMetrics:
         for name, value in (
             ("waiting_increment_s", waiting_increment_s),
             ("co2_rate_mg_s", co2_rate_mg_s),
-            ("fuel_rate_ml_s", fuel_rate_ml_s),
+            ("fuel_rate_mg_s", fuel_rate_mg_s),
             ("co_rate_mg_s", co_rate_mg_s),
             ("nox_rate_mg_s", nox_rate_mg_s),
         ):
@@ -87,7 +94,7 @@ class EpisodeMetrics:
             time_s=time_s,
             waiting_increment_s=waiting_increment_s,
             co2_mg=co2_rate_mg_s * self.step_length_s,
-            fuel_ml=fuel_rate_ml_s * self.step_length_s,
+            fuel_mg=fuel_rate_mg_s * self.step_length_s,
             co_mg=co_rate_mg_s * self.step_length_s,
             nox_mg=nox_rate_mg_s * self.step_length_s,
             halting_vehicles=halting_vehicles,
@@ -119,7 +126,7 @@ class EpisodeMetrics:
         steps = len(self.steps)
         waiting_total = sum(record.waiting_increment_s for record in self.steps)
         co2_total = sum(record.co2_mg for record in self.steps)
-        fuel_total = sum(record.fuel_ml for record in self.steps)
+        fuel_total = sum(record.fuel_mg for record in self.steps)
         co_total = sum(record.co_mg for record in self.steps)
         nox_total = sum(record.nox_mg for record in self.steps)
         arrived = self.arrived_vehicles
@@ -129,7 +136,7 @@ class EpisodeMetrics:
             "simulated_s": steps * self.step_length_s,
             "waiting_total_s": waiting_total,
             "co2_total_mg": co2_total,
-            "fuel_total_ml": fuel_total,
+            "fuel_total_mg": fuel_total,
             "co_total_mg": co_total,
             "nox_total_mg": nox_total,
             "mean_halting_vehicles": (

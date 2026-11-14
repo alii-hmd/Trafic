@@ -1,0 +1,96 @@
+***Starting server on port 39523 ***
+Loading net-file from '/home/amine/thesis-1/sumo/isolated/intersection.net.xml' ... done (3ms).
+Loading route-files incrementally from '/home/amine/thesis-1/sumo/isolated/routes.rou.xml'
+Loading done.
+Simulation version v1_28_0+0483-32b8df574b9 started with time: 0.00.
+Simulation ended at time: 300.00.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 0.30s
+ TraCI-Duration: 0.24s
+ Real time factor: 1010.1
+ UPS: 14030.303030
+Vehicles:
+ Inserted: 108
+ Running: 16
+ Waiting: 0
+Statistics (avg of 92):
+ RouteLength: 291.98
+ Speed: 8.27
+ Duration: 41.73
+ WaitingTime: 12.80
+ TimeLoss: 18.83
+ DepartDelay: 0.56
+ Retrying in 1 seconds
+{
+  "command": [
+    "sumo",
+    "-c",
+    "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
+    "--seed",
+    "1",
+    "--no-step-log",
+    "true"
+  ],
+  "tls_id": "center",
+  "cycles_observed": 3,
+  "expected_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "expected_durations_s": [
+    42,
+    3,
+    2,
+    42,
+    3,
+    2
+  ],
+  "observed_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "observed_durations_s": [
+    42.0,
+    3.0,
+    2.0,
+    42.0,
+    3.0,
+    2.0,
+    42.0,
+    3.0,
+    2.0,
+    42.0,
+    3.0,
+    2.0,
+    42.0,
+    3.0,
+    2.0,
+    42.0,
+    3.0,
+    2.0
+  ],
+  "order_matches": true,
+  "durations_match": true,
+  "trace": "/home/amine/thesis-1/results/week-01/signal_trace.csv"
+}

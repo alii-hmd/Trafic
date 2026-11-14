@@ -26,6 +26,7 @@ SUMO 1.28.0 is required. `scripts/check_sumo.py` adds `$SUMO_HOME/tools` to the 
 python scripts/check_sumo.py                  # environment report
 python sumo/isolated/build_network.py         # rebuild sumo/isolated/intersection.net.xml
 python scripts/demo_traci.py                  # 100 step TraCI session
+python scripts/trace_signal_program.py        # verify the fixed phase program
 python scripts/run_baseline.py                # fixed-program baseline episode
 python -m pytest                              # unit tests
 ```

@@ -1,7 +1,7 @@
 """Run one SUMO episode under a fixed signal program and save its metrics.
 
 The runner owns the simulation boundary: it starts SUMO through TraCI, samples
-incoming lane emissions and vehicle waiting time every step, and writes per step
+incoming lane emissions and vehicle speeds every step, and writes per step
 telemetry plus an episode summary with provenance.
 """
 
@@ -14,14 +14,14 @@ import time
 from pathlib import Path
 from typing import Sequence
 
-from src.evaluation.metrics import EpisodeMetrics, incremental_waiting
+from src.evaluation.metrics import EpisodeMetrics, halted_waiting_increment
 from src.sumo_env import add_tools_to_path, binary_version
 
 CSV_FIELDS = [
     "time_s",
     "waiting_increment_s",
     "co2_mg",
-    "fuel_ml",
+    "fuel_mg",
     "co_mg",
     "nox_mg",
     "halting_vehicles",
@@ -38,21 +38,21 @@ def _sha256(path: Path) -> str:
 
 
 def _provenance(sumocfg: Path, seed: int, binary: str) -> dict[str, object]:
-    files = [sumocfg]
     provenance: dict[str, object] = {
         "sumocfg": str(sumocfg),
         "seed": seed,
         "sumo_version": binary_version(binary),
         "files_sha256": {},
     }
-    hashes = provenance["files_sha256"]
-    assert isinstance(hashes, dict)
-    for path in files:
-        hashes[str(path)] = _sha256(path)
-    for name in ("intersection.net.xml", "routes.rou.xml"):
-        candidate = sumocfg.parent / name
+    hashes: dict[str, str] = {}
+    for candidate in (
+        sumocfg,
+        sumocfg.parent / "intersection.net.xml",
+        sumocfg.parent / "routes.rou.xml",
+    ):
         if candidate.is_file():
-            hashes[str(candidate)] = _sha256(candidate)
+            hashes[candidate.name] = _sha256(candidate)
+    provenance["files_sha256"] = hashes
     return provenance
 
 
@@ -80,7 +80,6 @@ def run_episode(
     ]
 
     metrics = EpisodeMetrics(step_length_s)
-    previous_waiting: dict[str, float] = {}
     started = time.monotonic()
 
     traci.start(command)
@@ -92,12 +91,11 @@ def run_episode(
             traci.simulationStep()
             now = traci.simulation.getTime()
             vehicle_ids = traci.vehicle.getIDList()
-            waiting = {
-                vehicle: traci.vehicle.getWaitingTime(vehicle)
-                for vehicle in vehicle_ids
+            speeds = {
+                vehicle: traci.vehicle.getSpeed(vehicle) for vehicle in vehicle_ids
             }
-            halting = sum(
-                1 for vehicle in vehicle_ids if traci.vehicle.getSpeed(vehicle) <= 0.1
+            waiting_increment, halting = halted_waiting_increment(
+                speeds, step_length_s
             )
             rates = {
                 "co2": sum(traci.lane.getCO2Emission(lane) for lane in incoming_lanes),
@@ -109,16 +107,15 @@ def run_episode(
             }
             metrics.add_step(
                 time_s=now,
-                waiting_increment_s=incremental_waiting(previous_waiting, waiting),
+                waiting_increment_s=waiting_increment,
                 co2_rate_mg_s=rates["co2"],
-                fuel_rate_ml_s=rates["fuel"],
+                fuel_rate_mg_s=rates["fuel"],
                 co_rate_mg_s=rates["co"],
                 nox_rate_mg_s=rates["nox"],
                 halting_vehicles=halting,
                 vehicles_present=len(vehicle_ids),
             )
             metrics.observe_vehicles(vehicle_ids)
-            previous_waiting = waiting
     finally:
         traci.close()
 

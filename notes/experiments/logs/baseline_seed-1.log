@@ -1,0 +1,42 @@
+***Starting server on port 36155 ***
+Loading net-file from '/home/amine/thesis-1/sumo/isolated/intersection.net.xml' ... done (3ms).
+Loading route-files incrementally from '/home/amine/thesis-1/sumo/isolated/routes.rou.xml'
+Loading done.
+Simulation version v1_28_0+0483-32b8df574b9 started with time: 0.00.
+Simulation ended at time: 900.00.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 1.88s
+ TraCI-Duration: 1.78s
+ Real time factor: 478.469
+ UPS: 6605.528974
+Vehicles:
+ Inserted: 304
+ Running: 12
+ Waiting: 0
+Statistics (avg of 292):
+ RouteLength: 292.05
+ Speed: 8.31
+ Duration: 41.25
+ WaitingTime: 12.43
+ TimeLoss: 18.52
+ DepartDelay: 0.53
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 900,
+  "simulated_s": 900.0,
+  "waiting_total_s": 3854.0,
+  "co2_total_mg": 14304881.919017568,
+  "fuel_total_mg": 4637495.86148622,
+  "co_total_mg": 41172.29156217831,
+  "nox_total_mg": 5240.621436451949,
+  "mean_halting_vehicles": 4.282222222222222,
+  "mean_vehicles_present": 13.805555555555555,
+  "arrived_vehicles": 304,
+  "departed_vehicles": 292,
+  "unfinished_vehicles": 12,
+  "mean_waiting_s_per_arrival": 12.677631578947368
+}
+written: /home/amine/thesis-1/results/week-01/seed-1/steps.csv
+written: /home/amine/thesis-1/results/week-01/seed-1/summary.json
