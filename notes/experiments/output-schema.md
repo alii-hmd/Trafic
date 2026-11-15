@@ -45,6 +45,7 @@ Column values are per step, not cumulative. Cumulative values are recomputed by 
 | provenance.files_sha256 | object | hex | hashes of sumocfg, network and route files |
 | incoming_lanes | list | none | lanes inside the observation boundary |
 | step_length_s | float | s | step length passed to the runner |
+| controller | object or absent | none | plan metadata written by a controller script |
 
 ## Missing and failed runs
 

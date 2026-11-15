@@ -10,14 +10,15 @@ How the week 1 code is organized, from the intersection definition to the export
 | Network build | `sumo/isolated/build_network.py` | runs netconvert, then removes the timestamped header so rebuilds are byte identical |
 | Generated network | `sumo/isolated/intersection.net.xml` | the file SUMO loads, never edited by hand |
 | Demand | `sumo/isolated/routes.rou.xml`, `intersection.sumocfg` | vehicle types, flows, episode length and step length |
-| Contract | `configs/intersection.yaml` | network facts, phase indices, legal transitions, safety bounds, observed lanes |
+| Contract | `configs/intersection.yaml` | network facts, phase groups, controller settings, phase indices, legal transitions, safety bounds, observed lanes |
 | Runtime resolution | `src/sumo_env.py` | finds SUMO, prefers the `eclipse-sumo` wheel, exposes binaries and tools |
 | Episode boundary | `src/evaluation/runner.py` | drives TraCI, samples one step, writes telemetry and provenance |
 | Metric semantics | `src/evaluation/metrics.py` | increments, totals, counts and unit conversion, only here |
 | Controller | `src/controllers/webster.py` | pure fixed-time plan computation |
+| Signal integration | `src/env/tls.py` | maps a plan to phase durations, installs it through TraCI |
 | Entry points | `scripts/` | command line wrappers that read configuration and call the layers above |
 | Outputs | `results/` | per-step CSV, summary JSON, reports and traces |
-| Reserved | `src/env/`, `src/rewards/` | MDP environment and reward weighting, weeks 2 and 3 |
+| Reserved | `src/rewards/` | reward weighting, week 3 |
 
 ## Data flow
 
@@ -30,13 +31,15 @@ routes.rou.xml ─────────────────────�
 intersection.sumocfg ──────────────────────────────┘              ├─> steps.csv
                                                                   └─> summary.json
 configs/intersection.yaml ─> run_baseline.py ─> incoming lanes ─┘
+                          └> run_webster.py ─> webster.py ─> tls.py ─> on_start hook
 ```
 
 1. `build_network.py` compiles the three XML sources into `intersection.net.xml`.
 2. `run_baseline.py` reads `configs/intersection.yaml`, collects the eight incoming lane identifiers and calls `run_episode`.
-3. `run_episode` starts the resolved `sumo` binary, then steps until the sumocfg end time.
-4. Each step, `EpisodeMetrics` receives rates and counts, and converts them into per-step records.
-5. After the loop, the runner writes `steps.csv` and `summary.json`, including file hashes and the SUMO version.
+3. `run_webster.py` instead aggregates demand per arm, computes a Webster plan and installs it before the first step.
+4. `run_episode` starts the resolved `sumo` binary, applies the optional `on_start` hook, then steps until the sumocfg end time.
+5. Each step, `EpisodeMetrics` receives rates and counts, and converts them into per-step records.
+6. After the loop, the runner writes `steps.csv` and `summary.json`, including file hashes and the SUMO version.
 
 ## Intersection
 
@@ -82,6 +85,8 @@ Twelve flows, one through, one left and one right per arm. Each arm carries 300 
 - incoming lanes per arm and outgoing edges per arm
 - traffic light id, program id and cycle
 - phase indices, names, states and duration bounds
+- phase groups, mapping each pair of opposing arms to a green phase
+- Webster settings: lost time, saturation flow, cycle bounds, fallback cycle, minimum green
 - legal transitions, safety bounds, link index order and permissive links
 
 Code reads this file instead of repeating those values. The generated network and the YAML are checked against each other whenever either changes.
@@ -129,7 +134,13 @@ Waiting is accumulated from the halt condition because `getWaitingTime` resets w
 - green is split by flow ratio, then raised to minimum green and rebalanced from slack
 - saturation, zero demand and bound conflicts produce explicit fallbacks
 
-The plan is not yet applied to the live signal. The fixed program in the network file keeps the environment runnable until the MDP and safety wrapper exist.
+### `src/env/tls.py`
+
+- `critical_group_flows` takes the larger arm flow of each phase group
+- `build_program` replaces the green phase durations with the plan greens
+- `apply_program` builds a static TraCI program and switches to it before the first step
+
+`scripts/run_webster.py` joins the three layers: it reads demand from the route file, computes the plan, and passes `apply_program` to the runner through an `on_start` hook. The fixed program in the network file remains the baseline. The plan is installed at runtime, so the network file is not modified.
 
 ## Scripts
 
@@ -143,6 +154,7 @@ The plan is not yet applied to the live signal. The fixed program in the network
 | `demo_traci_gui_large.py` | 600 step session in a 1600 by 900 window | JSON report in the log |
 | `trace_signal_program.py` | compare observed phase order and durations with the YAML | trace CSV and match flags |
 | `run_baseline.py` | one fixed-program episode | `steps.csv`, `summary.json` |
+| `run_webster.py` | compute the Webster plan, install it, run the episode | `steps.csv`, `summary.json` |
 
 ## Coding rules
 
@@ -161,8 +173,9 @@ The plan is not yet applied to the live signal. The fixed program in the network
 
 | File | Tests | Scope |
 | --- | --- | --- |
-| `tests/test_webster.py` | 7 | numeric example, saturation, zero demand, skewed demand, invalid input, invalid bounds |
+| `tests/test_webster.py` | 8 | numeric example, saturation, zero demand, skewed demand, exact fill, invalid input, invalid bounds |
 | `tests/test_metrics.py` | 7 | rate integration, negative costs, halt threshold, step scaling, arrivals and departures, means |
+| `tests/test_tls.py` | 4 | critical group flow, missing arm, green substitution, missing group |
 
 Run with `python -m pytest`. The suite covers pure logic only. The SUMO checks are the scripts above, because they need the simulator and the network.
 
@@ -179,8 +192,8 @@ Run with `python -m pytest`. The suite covers pure logic only. The SUMO checks a
 
 ## Known gaps
 
-- The Webster plan is specified and tested but not connected to the live program.
-- `src/env` and `src/rewards` are empty until weeks 2 and 3.
+- Webster is applied as a static plan. Adaptive control and the MDP arrive in weeks 2 and 3.
+- `src/rewards` is empty until week 3.
 - One seed and one demand level exist, so no uncertainty statement is possible yet.
 - Queue is the halted vehicle count. A geometric queue measure arrives with the observation space.
 - Travel time and time loss per trip are not collected until tripinfo is added.

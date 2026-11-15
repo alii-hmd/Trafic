@@ -12,7 +12,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from src.evaluation.metrics import EpisodeMetrics, halted_waiting_increment
 from src.sumo_env import add_tools_to_path, binary_path, binary_version
@@ -63,6 +63,8 @@ def run_episode(
     seed: int = 1,
     step_length_s: float = 1.0,
     sumo_binary: str | None = None,
+    on_start: Callable[[Any], None] | None = None,
+    metadata: Mapping[str, object] | None = None,
 ) -> dict[str, object]:
     """Run one episode headless and write steps.csv and summary.json."""
     add_tools_to_path()
@@ -86,6 +88,8 @@ def run_episode(
 
     traci.start(command)
     try:
+        if on_start is not None:
+            on_start(traci)
         end_time = traci.simulation.getEndTime()
         if end_time <= 0:
             end_time = float("inf")
@@ -142,6 +146,8 @@ def run_episode(
         "incoming_lanes": list(incoming_lanes),
         "step_length_s": step_length_s,
     }
+    if metadata is not None:
+        payload["controller"] = dict(metadata)
     summary_path = out_dir / "summary.json"
     summary_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return payload

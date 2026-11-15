@@ -1,0 +1,100 @@
+{
+  "out_dir": "/home/amine/thesis-1/results/evaluation/webster/nominal/seed-1",
+  "wall_clock_s": 2.803172537999899,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 1810.0,
+    "co2_total_mg": 10280531.628770944,
+    "fuel_total_mg": 3332841.3110375484,
+    "co_total_mg": 36756.83910352029,
+    "nox_total_mg": 3762.5421701150126,
+    "mean_halting_vehicles": 2.011111111111111,
+    "mean_vehicles_present": 6.658888888888889,
+    "arrived_vehicles": 304,
+    "departed_vehicles": 294,
+    "unfinished_vehicles": 10,
+    "mean_waiting_s_per_arrival": 5.953947368421052
+  },
+  "provenance": {
+    "sumocfg": "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
+    "files_sha256": {
+      "intersection.sumocfg": "241c21a2b12541da34eb0131629b7688ea42cd449101752518b5038b996d97d5",
+      "intersection.net.xml": "3b6e75fde1bec27eea45b28dc574aef503187145c8f2d81c89f0e0163998519b",
+      "routes.rou.xml": "16297d4a690f1625fd3e939c1af5ddeb64b7238d43001855eb185ed7fee4b375"
+    }
+  },
+  "incoming_lanes": [
+    "north_in_0",
+    "north_in_1",
+    "east_in_0",
+    "east_in_1",
+    "south_in_0",
+    "south_in_1",
+    "west_in_0",
+    "west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "controller": {
+    "name": "webster",
+    "program_id": "webster",
+    "arm_flows_veh_h": {
+      "north": 300.0,
+      "east": 300.0,
+      "south": 300.0,
+      "west": 300.0
+    },
+    "critical_flows_veh_h": {
+      "NS": 300.0,
+      "EW": 300.0
+    },
+    "cycle_s": 40.0,
+    "green_s": {
+      "NS": 14.0,
+      "EW": 14.0
+    },
+    "saturated": false,
+    "fallback_reason": null,
+    "program": [
+      {
+        "index": 0,
+        "name": "NS_GREEN",
+        "state": "GGGgrrrrGGGgrrrr",
+        "duration_s": 14.0
+      },
+      {
+        "index": 1,
+        "name": "NS_YELLOW",
+        "state": "yyyyrrrryyyyrrrr",
+        "duration_s": 3.0
+      },
+      {
+        "index": 2,
+        "name": "ALL_RED_NS_EW",
+        "state": "rrrrrrrrrrrrrrrr",
+        "duration_s": 2.0
+      },
+      {
+        "index": 3,
+        "name": "EW_GREEN",
+        "state": "rrrrGGGgrrrrGGGg",
+        "duration_s": 14.0
+      },
+      {
+        "index": 4,
+        "name": "EW_YELLOW",
+        "state": "rrrryyyyrrrryyyy",
+        "duration_s": 3.0
+      },
+      {
+        "index": 5,
+        "name": "ALL_RED_EW_NS",
+        "state": "rrrrrrrrrrrrrrrr",
+        "duration_s": 2.0
+      }
+    ]
+  }
+}

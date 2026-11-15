@@ -30,6 +30,8 @@ python scripts/demo_traci_gui_slow.py         # 150 step slow session in a small
 python scripts/demo_traci_gui_large.py        # 600 step session in a large window
 python scripts/trace_signal_program.py        # verify the fixed phase program
 python scripts/run_baseline.py                # fixed-program baseline episode
+python scripts/run_webster.py                 # Webster fixed-time episode
+python scripts/run_webster.py --dry-run       # print the plan without running
 python -m pytest                              # unit tests
 ```
 

@@ -66,7 +66,7 @@ The environment comes from the pinned wheel, so the same commands run on Linux, 
 | The wheel sumo-gui prints fontconfig diagnostics on this workstation | non blocking | the window opens, runs and closes with exit 0; recheck during the week 7 reproducibility audit |
 | Saturation flow 1800 veh/h and lost time 12 s are placeholders | blocking for final results, not for week 1 | calibrate on the designated calibration run before the main experiment |
 | Waiting metric differs from SUMO tripinfo waiting time | non blocking | both are reported, the definition is fixed in notes/algorithms/metrics.md |
-| Webster plan is not yet applied to the live program | expected | integration starts on 21 November with the MDP and safety state machine |
+| Webster plan is applied as a static program, not adaptively | expected | static application exists in scripts/run_webster.py; the MDP and phase safety state machine start on 21 November |
 | Vehicle composition is a single passenger type | expected | scenario generation in week 4 fixes the composition |
 
 ## Next dependency

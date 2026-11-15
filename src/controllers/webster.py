@@ -112,7 +112,7 @@ def compute_plan(flows_veh_h: Mapping[str, float], config: WebsterConfig) -> Web
     }
 
     excess = sum(green.values()) - available
-    if excess > 0:
+    if excess > 1e-9:
         slack = {
             approach: value - config.min_green_s for approach, value in green.items()
         }

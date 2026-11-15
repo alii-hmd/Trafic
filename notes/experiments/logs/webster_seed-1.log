@@ -1,0 +1,52 @@
+***Starting server on port 34025 ***
+Loading net-file from '/home/amine/thesis-1/sumo/isolated/intersection.net.xml' ... done (3ms).
+Loading route-files incrementally from '/home/amine/thesis-1/sumo/isolated/routes.rou.xml'
+Loading done.
+Simulation version 1.28.0 started with time: 0.00.
+Simulation ended at time: 900.00.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 1.79s
+ TraCI-Duration: 1.70s
+ Real time factor: 503.074
+ UPS: 5823.365008
+Vehicles:
+ Inserted: 304
+ Running: 10
+ Waiting: 0
+Statistics (avg of 294):
+ RouteLength: 292.07
+ Speed: 9.03
+ Duration: 34.55
+ WaitingTime: 6.15
+ TimeLoss: 11.81
+ DepartDelay: 0.53
+arm flows (veh/h): {"north": 300.0, "east": 300.0, "south": 300.0, "west": 300.0}
+critical flows (veh/h): {"NS": 300.0, "EW": 300.0}
+cycle: 40.0 s
+greens: {"NS": 14.0, "EW": 14.0}
+  0 NS_GREEN           14.0 s
+  1 NS_YELLOW           3.0 s
+  2 ALL_RED_NS_EW       2.0 s
+  3 EW_GREEN           14.0 s
+  4 EW_YELLOW           3.0 s
+  5 ALL_RED_EW_NS       2.0 s
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 900,
+  "simulated_s": 900.0,
+  "waiting_total_s": 1810.0,
+  "co2_total_mg": 10280531.628770944,
+  "fuel_total_mg": 3332841.3110375484,
+  "co_total_mg": 36756.83910352029,
+  "nox_total_mg": 3762.5421701150126,
+  "mean_halting_vehicles": 2.011111111111111,
+  "mean_vehicles_present": 6.658888888888889,
+  "arrived_vehicles": 304,
+  "departed_vehicles": 294,
+  "unfinished_vehicles": 10,
+  "mean_waiting_s_per_arrival": 5.953947368421052
+}
+written: /home/amine/thesis-1/results/evaluation/webster/nominal/seed-1/steps.csv
+written: /home/amine/thesis-1/results/evaluation/webster/nominal/seed-1/summary.json

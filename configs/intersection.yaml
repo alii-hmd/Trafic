@@ -71,6 +71,9 @@ signal:
     - [3, 4]
     - [4, 5]
     - [5, 0]
+  phase_groups:
+    NS: [north, south]
+    EW: [east, west]
   safety:
     min_green_s: 7
     yellow_s: 3
@@ -81,3 +84,13 @@ signal:
     south: [8, 9, 10, 11]
     west: [12, 13, 14, 15]
   permissive_links: [3, 11, 15]
+
+controller:
+  webster:
+    # L counts 2 s startup lost time plus 3 s yellow and 2 s all-red per change.
+    lost_time_s: 12.0
+    saturation_flow_veh_h: 1800.0
+    min_cycle_s: 40.0
+    max_cycle_s: 120.0
+    fallback_cycle_s: 90.0
+    min_green_s: 7.0

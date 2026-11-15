@@ -81,4 +81,4 @@ Code: src/controllers/webster.py, with WebsterConfig, WebsterPlan and compute_pl
 
 Tests: tests/test_webster.py covers the numeric example, saturated demand, zero demand, skewed demand, negative and empty input, and invalid bounds.
 
-The plan is not yet connected to the live signal program. The program in sumo/isolated/intersection.tll.xml is a fixed fallback that lets the environment run before the controller is integrated.
+`scripts/run_webster.py` applies the plan to the live signal. It aggregates demand per arm, groups the opposing arms, computes the plan and installs the green durations as a static program before the first step. The program in `sumo/isolated/intersection.tll.xml` stays unchanged and remains the baseline.

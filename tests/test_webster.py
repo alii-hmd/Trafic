@@ -63,6 +63,14 @@ def test_green_bounds_hold_on_skewed_demand(config: WebsterConfig) -> None:
         assert green <= plan.cycle_s
 
 
+def test_exact_fill_does_not_report_a_fallback(config: WebsterConfig) -> None:
+    plan = compute_plan({"NS": 450.0, "EW": 300.0}, config)
+
+    assert plan.green_s == pytest.approx({"NS": 16.8, "EW": 11.2})
+    assert sum(plan.green_s.values()) == pytest.approx(plan.cycle_s - config.lost_time_s)
+    assert plan.fallback_reason is None
+
+
 def test_negative_flow_rejected(config: WebsterConfig) -> None:
     with pytest.raises(ValueError):
         compute_plan({"north": -1.0}, config)
