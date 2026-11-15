@@ -65,6 +65,8 @@ def run_episode(
     sumo_binary: str | None = None,
     on_start: Callable[[Any], None] | None = None,
     metadata: Mapping[str, object] | None = None,
+    sumo_options: Sequence[str] = (),
+    close_wait: bool = True,
 ) -> dict[str, object]:
     """Run one episode headless and write steps.csv and summary.json."""
     add_tools_to_path()
@@ -81,6 +83,7 @@ def run_episode(
         "--seed", str(seed),
         "--no-step-log", "true",
     ]
+    command.extend(sumo_options)
 
     metrics = EpisodeMetrics(step_length_s)
     incoming_lane_set = set(incoming_lanes)
@@ -128,7 +131,7 @@ def run_episode(
             )
             metrics.observe_vehicles(vehicle_ids)
     finally:
-        traci.close()
+        traci.close(wait=close_wait)
 
     wall_clock_s = time.monotonic() - started
 

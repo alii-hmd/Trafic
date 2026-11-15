@@ -155,6 +155,7 @@ Waiting is accumulated from the halt condition because `getWaitingTime` resets w
 | `trace_signal_program.py` | compare observed phase order and durations with the YAML | trace CSV and match flags |
 | `run_baseline.py` | one fixed-program episode | `steps.csv`, `summary.json` |
 | `run_webster.py` | compute the Webster plan, install it, run the episode | `steps.csv`, `summary.json` |
+| `run_webster_gui.py` | install the Webster plan and run a visible GUI episode | `steps.csv`, `summary.json` |
 
 ## Coding rules
 

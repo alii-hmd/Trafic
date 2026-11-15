@@ -32,6 +32,7 @@ python scripts/trace_signal_program.py        # verify the fixed phase program
 python scripts/run_baseline.py                # fixed-program baseline episode
 python scripts/run_webster.py                 # Webster fixed-time episode
 python scripts/run_webster.py --dry-run       # print the plan without running
+python scripts/run_webster_gui.py             # Webster episode in sumo-gui
 python -m pytest                              # unit tests
 ```
 
