@@ -1,0 +1,145 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\results\\evaluation\\gapout\\two-intersections\\seed-1",
+  "wall_clock_s": 17.562999999998283,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 3436.0,
+    "co2_total_mg": 21522948.866031356,
+    "fuel_total_mg": 6977504.371997683,
+    "co_total_mg": 78440.92854213217,
+    "nox_total_mg": 7768.422242614353,
+    "mean_halting_vehicles": 3.8177777777777777,
+    "mean_vehicles_present": 13.397777777777778,
+    "arrived_vehicles": 608,
+    "departed_vehicles": 588,
+    "unfinished_vehicles": 20,
+    "mean_waiting_s_per_arrival": 5.651315789473684
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\sumo\\multi\\two_intersections.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
+    "files_sha256": {
+      "two_intersections.sumocfg": "f675ed27601ce9b45f2b720f1f5ec4df73e907fd9ebcd45f03f44f5ae25e9688",
+      "routes.rou.xml": "2fae7154ac3380fbe3b3618644eeb2e70d68f3cdea32044ebb3e1162d4e004a7",
+      "gui-settings.xml": "61ed26cd8c94db5edde30869a8fa113053fc843473137ff8b7af138d41f6ceaa",
+      "two_intersections.edg.xml": "4d99ed93176d6e438155eb0f8835b55d1670f3ee1a0c23ccb2a9d0cf5a816985",
+      "two_intersections.net.xml": "d80eae4efb88af9fb7a3abef5eeff9794aa792af6bf105420f44cb47d4f33a36",
+      "two_intersections.nod.xml": "82d9a6188cbb22d3a199766cf9ba8e83063c864f06ad234fe67876bbb555509c",
+      "two_intersections.tll.xml": "2f0c81fe63ef498885eb8af63678d4ac68a29572b705512eebfd2881ae9a0339"
+    }
+  },
+  "incoming_lanes": [
+    "j1_north_in_0",
+    "j1_north_in_1",
+    "j1_east_in_0",
+    "j1_east_in_1",
+    "j1_south_in_0",
+    "j1_south_in_1",
+    "j1_west_in_0",
+    "j1_west_in_1",
+    "j2_north_in_0",
+    "j2_north_in_1",
+    "j2_east_in_0",
+    "j2_east_in_1",
+    "j2_south_in_0",
+    "j2_south_in_1",
+    "j2_west_in_0",
+    "j2_west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "junction_ids": [
+    "j1_center",
+    "j2_center"
+  ],
+  "junctions": {
+    "j1_center": {
+      "incoming_lanes": [
+        "j1_north_in_0",
+        "j1_north_in_1",
+        "j1_east_in_0",
+        "j1_east_in_1",
+        "j1_south_in_0",
+        "j1_south_in_1",
+        "j1_west_in_0",
+        "j1_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 1761.0,
+        "co2_total_mg": 10891816.964918327,
+        "fuel_total_mg": 3531008.055077976,
+        "co_total_mg": 39453.88908034044,
+        "nox_total_mg": 3930.279613526782,
+        "mean_halting_vehicles": 1.9566666666666668,
+        "mean_vehicles_present": 6.752222222222223,
+        "arrived_vehicles": 304,
+        "departed_vehicles": 300,
+        "unfinished_vehicles": 4,
+        "mean_waiting_s_per_arrival": 5.792763157894737
+      }
+    },
+    "j2_center": {
+      "incoming_lanes": [
+        "j2_north_in_0",
+        "j2_north_in_1",
+        "j2_east_in_0",
+        "j2_east_in_1",
+        "j2_south_in_0",
+        "j2_south_in_1",
+        "j2_west_in_0",
+        "j2_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 1675.0,
+        "co2_total_mg": 10631131.901113031,
+        "fuel_total_mg": 3446496.3169197077,
+        "co_total_mg": 38987.03946179173,
+        "nox_total_mg": 3838.142629087571,
+        "mean_halting_vehicles": 1.8611111111111112,
+        "mean_vehicles_present": 6.645555555555555,
+        "arrived_vehicles": 304,
+        "departed_vehicles": 300,
+        "unfinished_vehicles": 4,
+        "mean_waiting_s_per_arrival": 5.509868421052632
+      }
+    }
+  },
+  "controller": {
+    "name": "gapout",
+    "type": "python-actuated",
+    "timing": {
+      "min_green_s": 7.0,
+      "unit_extension_s": 3.0,
+      "max_green_s": 60.0,
+      "step_length_s": 1.0
+    },
+    "junctions": [
+      "j1_center",
+      "j2_center"
+    ],
+    "junction_stats": {
+      "j1_center": {
+        "gap_outs": 62,
+        "max_outs": 0,
+        "extensions": 129,
+        "greens_recorded": 62,
+        "mean_green_s": 8.580645161290322
+      },
+      "j2_center": {
+        "gap_outs": 65,
+        "max_outs": 0,
+        "extensions": 109,
+        "greens_recorded": 65,
+        "mean_green_s": 7.938461538461539
+      }
+    }
+  }
+}

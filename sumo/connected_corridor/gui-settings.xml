@@ -1,0 +1,9 @@
+<viewsettings>
+    <scheme name="realistic">
+        <vehicles vehicleMode="0" vehicleQuality="2" minVehicleSize="1.00" vehicleExaggeration="1.00" showBlinker="1"
+                  drawMinGap="0" drawBrakeGap="0" showBTRange="0" showRouteIndex="0"
+                  scaleLength="1" vehicleName_show="0" vehicleName_size="50" vehicleName_color="0,0,0"/>
+        <vehicles vehicleMode="10" vehicleQuality="2"/>
+    </scheme>
+    <delay value="50"/>
+</viewsettings>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One-lane sanity-check demand with through and right turns only (the explicit
+     connection file defines eight links). Smaller than the matched scenario on
+     purpose: this file is a wiring check, not comparison evidence. -->
+<routes>
+    <vType id="passenger" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89" guiShape="passenger"/>
+
+    <route id="north_through" edges="north_in south_out"/>
+    <route id="north_right" edges="north_in west_out"/>
+    <route id="south_through" edges="south_in north_out"/>
+    <route id="south_right" edges="south_in east_out"/>
+    <route id="east_through" edges="east_in west_out"/>
+    <route id="east_right" edges="east_in north_out"/>
+    <route id="west_through" edges="west_in east_out"/>
+    <route id="west_right" edges="west_in south_out"/>
+
+    <flow id="flow_north_through" type="passenger" route="north_through" begin="0" end="900" vehsPerHour="120"/>
+    <flow id="flow_north_right" type="passenger" route="north_right" begin="0" end="900" vehsPerHour="60"/>
+    <flow id="flow_south_through" type="passenger" route="south_through" begin="0" end="900" vehsPerHour="120"/>
+    <flow id="flow_south_right" type="passenger" route="south_right" begin="0" end="900" vehsPerHour="60"/>
+    <flow id="flow_east_through" type="passenger" route="east_through" begin="0" end="900" vehsPerHour="120"/>
+    <flow id="flow_east_right" type="passenger" route="east_right" begin="0" end="900" vehsPerHour="60"/>
+    <flow id="flow_west_through" type="passenger" route="west_through" begin="0" end="900" vehsPerHour="120"/>
+    <flow id="flow_west_right" type="passenger" route="west_right" begin="0" end="900" vehsPerHour="60"/>
+</routes>

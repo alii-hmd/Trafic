@@ -1,0 +1,40 @@
+no trained model found, using heuristic fallback
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 500,
+  "simulated_s": 500.0,
+  "waiting_total_s": 6732.0,
+  "co2_total_mg": 29982307.648253683,
+  "fuel_total_mg": 9719930.288701765,
+  "co_total_mg": 88730.71058924672,
+  "nox_total_mg": 10781.04295370593,
+  "mean_halting_vehicles": 13.464,
+  "mean_vehicles_present": 32.366,
+  "arrived_vehicles": 414,
+  "departed_vehicles": 340,
+  "unfinished_vehicles": 74,
+  "mean_waiting_s_per_arrival": 16.26086956521739
+}
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\connected_corridor\a2c-gui\seed-2\steps.csv
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\connected_corridor\a2c-gui\seed-2\summary.json
+no trained model found, using heuristic fallback
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 500,
+  "simulated_s": 500.0,
+  "waiting_total_s": 2179.0,
+  "co2_total_mg": 12711298.3383113,
+  "fuel_total_mg": 4120871.055951027,
+  "co_total_mg": 45675.32178156433,
+  "nox_total_mg": 4652.502663997968,
+  "mean_halting_vehicles": 4.358,
+  "mean_vehicles_present": 14.95,
+  "arrived_vehicles": 258,
+  "departed_vehicles": 231,
+  "unfinished_vehicles": 27,
+  "mean_waiting_s_per_arrival": 8.445736434108527
+}
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\connected_corridor\a2c-gui\seed-2\steps.csv
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\connected_corridor\a2c-gui\seed-2\summary.json

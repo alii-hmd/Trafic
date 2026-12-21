@@ -1,0 +1,126 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\evaluation\\baseline\\two-intersections\\seed-1",
+  "wall_clock_s": 12.530999999959022,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 7402.0,
+    "co2_total_mg": 28857771.33087593,
+    "fuel_total_mg": 9355393.097815271,
+    "co_total_mg": 83748.03558581875,
+    "nox_total_mg": 10558.002659448592,
+    "mean_halting_vehicles": 8.224444444444444,
+    "mean_vehicles_present": 17.84111111111111,
+    "arrived_vehicles": 608,
+    "departed_vehicles": 584,
+    "unfinished_vehicles": 24,
+    "mean_waiting_s_per_arrival": 12.174342105263158
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\sumo\\multi\\two_intersections.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
+    "files_sha256": {
+      "two_intersections.sumocfg": "f675ed27601ce9b45f2b720f1f5ec4df73e907fd9ebcd45f03f44f5ae25e9688",
+      "routes.rou.xml": "2fae7154ac3380fbe3b3618644eeb2e70d68f3cdea32044ebb3e1162d4e004a7",
+      "gui-settings.xml": "61ed26cd8c94db5edde30869a8fa113053fc843473137ff8b7af138d41f6ceaa",
+      "two_intersections.edg.xml": "4d99ed93176d6e438155eb0f8835b55d1670f3ee1a0c23ccb2a9d0cf5a816985",
+      "two_intersections.net.xml": "d80eae4efb88af9fb7a3abef5eeff9794aa792af6bf105420f44cb47d4f33a36",
+      "two_intersections.nod.xml": "82d9a6188cbb22d3a199766cf9ba8e83063c864f06ad234fe67876bbb555509c",
+      "two_intersections.tll.xml": "2f0c81fe63ef498885eb8af63678d4ac68a29572b705512eebfd2881ae9a0339"
+    }
+  },
+  "incoming_lanes": [
+    "j1_north_in_0",
+    "j1_north_in_1",
+    "j1_east_in_0",
+    "j1_east_in_1",
+    "j1_south_in_0",
+    "j1_south_in_1",
+    "j1_west_in_0",
+    "j1_west_in_1",
+    "j2_north_in_0",
+    "j2_north_in_1",
+    "j2_east_in_0",
+    "j2_east_in_1",
+    "j2_south_in_0",
+    "j2_south_in_1",
+    "j2_west_in_0",
+    "j2_west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "junction_ids": [
+    "j1_center",
+    "j2_center"
+  ],
+  "junctions": {
+    "j1_center": {
+      "incoming_lanes": [
+        "j1_north_in_0",
+        "j1_north_in_1",
+        "j1_east_in_0",
+        "j1_east_in_1",
+        "j1_south_in_0",
+        "j1_south_in_1",
+        "j1_west_in_0",
+        "j1_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 3694.0,
+        "co2_total_mg": 14482121.540549573,
+        "fuel_total_mg": 4694954.508709294,
+        "co_total_mg": 42092.1477269258,
+        "nox_total_mg": 5296.685904797771,
+        "mean_halting_vehicles": 4.104444444444445,
+        "mean_vehicles_present": 8.924444444444445,
+        "arrived_vehicles": 304,
+        "departed_vehicles": 300,
+        "unfinished_vehicles": 4,
+        "mean_waiting_s_per_arrival": 12.151315789473685
+      }
+    },
+    "j2_center": {
+      "incoming_lanes": [
+        "j2_north_in_0",
+        "j2_north_in_1",
+        "j2_east_in_0",
+        "j2_east_in_1",
+        "j2_south_in_0",
+        "j2_south_in_1",
+        "j2_west_in_0",
+        "j2_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 3708.0,
+        "co2_total_mg": 14375649.790326355,
+        "fuel_total_mg": 4660438.589105978,
+        "co_total_mg": 41655.88785889295,
+        "nox_total_mg": 5261.31675465082,
+        "mean_halting_vehicles": 4.12,
+        "mean_vehicles_present": 8.916666666666666,
+        "arrived_vehicles": 304,
+        "departed_vehicles": 300,
+        "unfinished_vehicles": 4,
+        "mean_waiting_s_per_arrival": 12.197368421052632
+      }
+    }
+  },
+  "controller": {
+    "name": "baseline",
+    "type": "static-network",
+    "scenario": "two_intersections",
+    "program_id": "thesis",
+    "junctions": [
+      "j1_center",
+      "j2_center"
+    ],
+    "steps_requested": null
+  }
+}

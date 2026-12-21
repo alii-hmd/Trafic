@@ -1,0 +1,142 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\results\\evaluation\\gapout-gui\\two-intersections\\seed-1",
+  "wall_clock_s": 51.59399999999914,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 300,
+    "simulated_s": 300.0,
+    "waiting_total_s": 3639.0,
+    "co2_total_mg": 18164686.74084182,
+    "fuel_total_mg": 5888782.535903446,
+    "co_total_mg": 58686.68853413676,
+    "nox_total_mg": 6480.360362888813,
+    "mean_halting_vehicles": 12.13,
+    "mean_vehicles_present": 30.973333333333333,
+    "arrived_vehicles": 368,
+    "departed_vehicles": 260,
+    "unfinished_vehicles": 108,
+    "mean_waiting_s_per_arrival": 9.888586956521738
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\sumo\\multi\\two_intersections.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO GUI 1.28.0",
+    "files_sha256": {
+      "two_intersections.sumocfg": "f675ed27601ce9b45f2b720f1f5ec4df73e907fd9ebcd45f03f44f5ae25e9688",
+      "routes.rou.xml": "3c04a6798aa9f4abaa6d916b2b219289e78bbd17e8eca7ff92280fe44fd07c60"
+    }
+  },
+  "incoming_lanes": [
+    "j1_north_in_0",
+    "j1_north_in_1",
+    "j1_east_in_0",
+    "j1_east_in_1",
+    "j1_south_in_0",
+    "j1_south_in_1",
+    "j1_west_in_0",
+    "j1_west_in_1",
+    "j2_north_in_0",
+    "j2_north_in_1",
+    "j2_east_in_0",
+    "j2_east_in_1",
+    "j2_south_in_0",
+    "j2_south_in_1",
+    "j2_west_in_0",
+    "j2_west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "junction_ids": [
+    "j1_center",
+    "j2_center"
+  ],
+  "junctions": {
+    "j1_center": {
+      "incoming_lanes": [
+        "j1_north_in_0",
+        "j1_north_in_1",
+        "j1_east_in_0",
+        "j1_east_in_1",
+        "j1_south_in_0",
+        "j1_south_in_1",
+        "j1_west_in_0",
+        "j1_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 300,
+        "simulated_s": 300.0,
+        "waiting_total_s": 1701.0,
+        "co2_total_mg": 8931858.882889442,
+        "fuel_total_mg": 2895604.362836843,
+        "co_total_mg": 29323.162520924834,
+        "nox_total_mg": 3174.081191432529,
+        "mean_halting_vehicles": 5.67,
+        "mean_vehicles_present": 15.12,
+        "arrived_vehicles": 184,
+        "departed_vehicles": 141,
+        "unfinished_vehicles": 43,
+        "mean_waiting_s_per_arrival": 9.244565217391305
+      }
+    },
+    "j2_center": {
+      "incoming_lanes": [
+        "j2_north_in_0",
+        "j2_north_in_1",
+        "j2_east_in_0",
+        "j2_east_in_1",
+        "j2_south_in_0",
+        "j2_south_in_1",
+        "j2_west_in_0",
+        "j2_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 300,
+        "simulated_s": 300.0,
+        "waiting_total_s": 1938.0,
+        "co2_total_mg": 9232827.857952379,
+        "fuel_total_mg": 2993178.1730666035,
+        "co_total_mg": 29363.526013211926,
+        "nox_total_mg": 3306.279171456284,
+        "mean_halting_vehicles": 6.46,
+        "mean_vehicles_present": 15.853333333333333,
+        "arrived_vehicles": 184,
+        "departed_vehicles": 134,
+        "unfinished_vehicles": 50,
+        "mean_waiting_s_per_arrival": 10.532608695652174
+      }
+    }
+  },
+  "controller": {
+    "name": "gapout-gui",
+    "type": "python-actuated",
+    "timing": {
+      "min_green_s": 7.0,
+      "unit_extension_s": 3.0,
+      "max_green_s": 60.0,
+      "step_length_s": 1.0
+    },
+    "junctions": [
+      "j1_center",
+      "j2_center"
+    ],
+    "steps_requested": 300,
+    "delay_ms": 150,
+    "junction_stats": {
+      "j1_center": {
+        "gap_outs": 18,
+        "max_outs": 0,
+        "extensions": 86,
+        "greens_recorded": 18,
+        "mean_green_s": 10.833333333333334
+      },
+      "j2_center": {
+        "gap_outs": 18,
+        "max_outs": 0,
+        "extensions": 78,
+        "greens_recorded": 18,
+        "mean_green_s": 10.777777777777779
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exactly two signalised connections per incoming lane: through and right.
+     Explicit linkIndex values keep the eight-character phase strings stable. -->
+<connections>
+    <connection from="north_in" to="south_out" fromLane="0" toLane="0" tl="center" linkIndex="0"/>
+    <connection from="north_in" to="west_out" fromLane="0" toLane="0" tl="center" linkIndex="1"/>
+    <connection from="east_in" to="west_out" fromLane="0" toLane="0" tl="center" linkIndex="2"/>
+    <connection from="east_in" to="north_out" fromLane="0" toLane="0" tl="center" linkIndex="3"/>
+    <connection from="south_in" to="north_out" fromLane="0" toLane="0" tl="center" linkIndex="4"/>
+    <connection from="south_in" to="east_out" fromLane="0" toLane="0" tl="center" linkIndex="5"/>
+    <connection from="west_in" to="east_out" fromLane="0" toLane="0" tl="center" linkIndex="6"/>
+    <connection from="west_in" to="south_out" fromLane="0" toLane="0" tl="center" linkIndex="7"/>
+</connections>

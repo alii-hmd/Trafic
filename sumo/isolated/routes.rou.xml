@@ -3,7 +3,7 @@
      Four approaches, 300 veh/h each, split across through, left and right turns.
      Scenario demand is generated separately from week 4 onward. -->
 <routes>
-    <vType id="passenger" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89"/>
+    <vType id="passenger" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89" guiShape="passenger"/>
 
     <route id="north_through" edges="north_in south_out"/>
     <route id="north_left" edges="north_in east_out"/>

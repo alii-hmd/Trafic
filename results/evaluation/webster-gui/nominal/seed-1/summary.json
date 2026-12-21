@@ -1,0 +1,102 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\results\\evaluation\\webster-gui\\nominal\\seed-1",
+  "wall_clock_s": 44.3119999999999,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 300,
+    "simulated_s": 300.0,
+    "waiting_total_s": 511.0,
+    "co2_total_mg": 3353194.6997518344,
+    "fuel_total_mg": 1087070.9845851779,
+    "co_total_mg": 12332.812406988905,
+    "nox_total_mg": 1225.7575970095381,
+    "mean_halting_vehicles": 1.7033333333333334,
+    "mean_vehicles_present": 6.553333333333334,
+    "arrived_vehicles": 108,
+    "departed_vehicles": 94,
+    "unfinished_vehicles": 14,
+    "mean_waiting_s_per_arrival": 4.731481481481482
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\sumo\\isolated\\intersection.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO GUI 1.28.0",
+    "files_sha256": {
+      "intersection.sumocfg": "b779d88c703cc365512940207f814f6d5b18a21a80c3699d7d4d74834ff73afa",
+      "intersection.net.xml": "8ffe1665646ed811e326b9faee5a61f60645a1f2ba0c9e55faf18e1ac8d499fd",
+      "routes.rou.xml": "2bc5c2d30d1711ee4965d96747868a9cd53e30734d8b915d041781f6fc3c2aa4"
+    }
+  },
+  "incoming_lanes": [
+    "north_in_0",
+    "north_in_1",
+    "east_in_0",
+    "east_in_1",
+    "south_in_0",
+    "south_in_1",
+    "west_in_0",
+    "west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "controller": {
+    "name": "webster-gui",
+    "program_id": "webster-gui",
+    "arm_flows_veh_h": {
+      "north": 300.0,
+      "east": 300.0,
+      "south": 300.0,
+      "west": 300.0
+    },
+    "critical_flows_veh_h": {
+      "NS": 300.0,
+      "EW": 300.0
+    },
+    "cycle_s": 40.0,
+    "green_s": {
+      "NS": 14.0,
+      "EW": 14.0
+    },
+    "saturated": false,
+    "fallback_reason": null,
+    "program": [
+      {
+        "index": 0,
+        "name": "NS_GREEN",
+        "state": "GGGgrrrrGGGgrrrr",
+        "duration_s": 14.0
+      },
+      {
+        "index": 1,
+        "name": "NS_YELLOW",
+        "state": "yyyyrrrryyyyrrrr",
+        "duration_s": 3.0
+      },
+      {
+        "index": 2,
+        "name": "ALL_RED_NS_EW",
+        "state": "rrrrrrrrrrrrrrrr",
+        "duration_s": 2.0
+      },
+      {
+        "index": 3,
+        "name": "EW_GREEN",
+        "state": "rrrrGGGgrrrrGGGg",
+        "duration_s": 14.0
+      },
+      {
+        "index": 4,
+        "name": "EW_YELLOW",
+        "state": "rrrryyyyrrrryyyy",
+        "duration_s": 3.0
+      },
+      {
+        "index": 5,
+        "name": "ALL_RED_EW_NS",
+        "state": "rrrrrrrrrrrrrrrr",
+        "duration_s": 2.0
+      }
+    ],
+    "steps_requested": 300,
+    "delay_ms": 50
+  }
+}

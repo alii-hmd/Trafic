@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Connected corridor. The shared corridor_link node joins j1_east_out to
+     j2_west_in and j2_west_out to j1_east_in, so through trips cross both signals. -->
+<edges>
+    <edge id="j1_north_in" from="j1_north" to="j1_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_south_in" from="j1_south" to="j1_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_west_in" from="j1_west" to="j1_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_east_in" from="corridor_link" to="j1_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_north_out" from="j1_center" to="j1_north" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_south_out" from="j1_center" to="j1_south" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_west_out" from="j1_center" to="j1_west" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j1_east_out" from="j1_center" to="corridor_link" numLanes="2" speed="13.89" priority="2"/>
+
+    <edge id="j2_north_in" from="j2_north" to="j2_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_south_in" from="j2_south" to="j2_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_west_in" from="corridor_link" to="j2_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_east_in" from="j2_east" to="j2_center" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_north_out" from="j2_center" to="j2_north" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_south_out" from="j2_center" to="j2_south" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_west_out" from="j2_center" to="corridor_link" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="j2_east_out" from="j2_center" to="j2_east" numLanes="2" speed="13.89" priority="2"/>
+</edges>

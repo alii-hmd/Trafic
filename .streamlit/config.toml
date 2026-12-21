@@ -1,0 +1,25 @@
+# Native Streamlit theme tokens. No app code injects CSS.
+[theme]
+base = "light"
+primaryColor = "#176B5A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6F5"
+textColor = "#17231F"
+linkColor = "#0B5F83"
+blueColor = "#2563EB"
+greenColor = "#15803D"
+orangeColor = "#B45309"
+redColor = "#B91C1C"
+violetColor = "#6D28D9"
+grayColor = "#4B5563"
+borderColor = "#D5DFDB"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+paddingTop = "0.9rem"
+paddingBottom = "1.4rem"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#176B5A", "#2563EB", "#B45309", "#6D28D9", "#15803D"]
+
+[browser]
+gatherUsageStats = false

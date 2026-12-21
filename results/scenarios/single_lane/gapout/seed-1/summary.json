@@ -1,0 +1,96 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\scenarios\\single_lane\\gapout\\seed-1",
+  "wall_clock_s": 6.405999999959022,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 797.0,
+    "co2_total_mg": 4269663.938907765,
+    "fuel_total_mg": 1384186.7286799974,
+    "co_total_mg": 14473.323428433161,
+    "nox_total_mg": 1610.969282412282,
+    "mean_halting_vehicles": 0.8855555555555555,
+    "mean_vehicles_present": 3.18,
+    "arrived_vehicles": 180,
+    "departed_vehicles": 178,
+    "unfinished_vehicles": 2,
+    "mean_waiting_s_per_arrival": 4.427777777777778
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\sumo\\single_lane\\single_lane.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
+    "files_sha256": {
+      "single_lane.sumocfg": "858b44981bc0c08ce84ac3c46f7fc7492bd8573cfdea563608dd4b06cad8f3f1",
+      "routes.rou.xml": "efe41d5a0d8369a0c60a942a646a3b622e37fb14608e630d26450aa29745e3af",
+      "gui-settings.xml": "61ed26cd8c94db5edde30869a8fa113053fc843473137ff8b7af138d41f6ceaa",
+      "single_lane.cnn.xml": "6bb832ac72a1d7c9b35bdce1a9431fb1f2e2a88e5ade1807f9273b4a157250bd",
+      "single_lane.edg.xml": "10a36e2daf2014cf70ddb99cc279dff922cf5ebbd160440fe2696d668229a998",
+      "single_lane.net.xml": "b622d4d49b6500419d511a722d8143810dca32869d822667460440729f72bda2",
+      "single_lane.nod.xml": "d2860fbd915ec586eaa56c4b3a4eaf0b43ab770b8ecbf3625b4bca2a1dcb7059",
+      "single_lane.tll.xml": "5a31c27f75aa43b9446c714df55e2afbbaa9adb3b2af1c448f204e8f14060c53"
+    }
+  },
+  "incoming_lanes": [
+    "north_in_0",
+    "east_in_0",
+    "south_in_0",
+    "west_in_0"
+  ],
+  "step_length_s": 1.0,
+  "junction_ids": [
+    "center"
+  ],
+  "junctions": {
+    "center": {
+      "incoming_lanes": [
+        "north_in_0",
+        "east_in_0",
+        "south_in_0",
+        "west_in_0"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 797.0,
+        "co2_total_mg": 4269663.938907765,
+        "fuel_total_mg": 1384186.7286799974,
+        "co_total_mg": 14473.323428433161,
+        "nox_total_mg": 1610.969282412282,
+        "mean_halting_vehicles": 0.8855555555555555,
+        "mean_vehicles_present": 3.18,
+        "arrived_vehicles": 180,
+        "departed_vehicles": 180,
+        "unfinished_vehicles": 0,
+        "mean_waiting_s_per_arrival": 4.427777777777778
+      }
+    }
+  },
+  "controller": {
+    "name": "gapout",
+    "type": "python-actuated",
+    "scenario": "single_lane",
+    "program_id": "single_lane",
+    "junctions": [
+      "center"
+    ],
+    "steps_requested": null,
+    "timing": {
+      "min_green_s": 7.0,
+      "unit_extension_s": 3.0,
+      "max_green_s": 60.0,
+      "step_length_s": 1.0
+    },
+    "junction_stats": {
+      "center": {
+        "gap_outs": 67,
+        "max_outs": 0,
+        "extensions": 82,
+        "greens_recorded": 67,
+        "mean_green_s": 7.343283582089552
+      }
+    }
+  }
+}

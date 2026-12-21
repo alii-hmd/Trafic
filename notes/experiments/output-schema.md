@@ -19,6 +19,8 @@ One row per simulation step. Row count equals the number of simulated seconds at
 
 Column values are per step, not cumulative. Cumulative values are recomputed by summation when needed.
 
+For multi-junction runs a leading `junction` column is added. There is one row per junction per step plus one `ALL` row that aggregates the junctions, so network wide totals can be recomputed from the CSV. The single-junction scripts keep the schema above unchanged.
+
 ## summary.json
 
 | Key | Type | Unit | Meaning |
@@ -46,6 +48,9 @@ Column values are per step, not cumulative. Cumulative values are recomputed by 
 | incoming_lanes | list | none | lanes inside the observation boundary |
 | step_length_s | float | s | step length passed to the runner |
 | controller | object or absent | none | plan metadata written by a controller script |
+| junction_ids | list or absent | none | traffic light ids in a multi-junction run |
+| junctions | object or absent | none | per-junction `incoming_lanes` and `metrics`, same fields as above |
+| controller.junction_stats | object or absent | none | gap-out, max-out and extension counts per traffic light |
 
 ## Missing and failed runs
 

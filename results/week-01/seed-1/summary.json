@@ -1,6 +1,6 @@
 {
-  "out_dir": "/home/amine/thesis-1/results/week-01/seed-1",
-  "wall_clock_s": 2.5779966600021,
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\results\\week-01\\seed-1",
+  "wall_clock_s": 7.0310000000026776,
   "metrics": {
     "step_length_s": 1.0,
     "steps": 900,
@@ -18,13 +18,13 @@
     "mean_waiting_s_per_arrival": 12.144736842105264
   },
   "provenance": {
-    "sumocfg": "/home/amine/thesis-1/sumo/isolated/intersection.sumocfg",
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\sumo\\isolated\\intersection.sumocfg",
     "seed": 1,
     "sumo_version": "Eclipse SUMO sumo 1.28.0",
     "files_sha256": {
-      "intersection.sumocfg": "241c21a2b12541da34eb0131629b7688ea42cd449101752518b5038b996d97d5",
-      "intersection.net.xml": "3b6e75fde1bec27eea45b28dc574aef503187145c8f2d81c89f0e0163998519b",
-      "routes.rou.xml": "16297d4a690f1625fd3e939c1af5ddeb64b7238d43001855eb185ed7fee4b375"
+      "intersection.sumocfg": "b779d88c703cc365512940207f814f6d5b18a21a80c3699d7d4d74834ff73afa",
+      "intersection.net.xml": "8ffe1665646ed811e326b9faee5a61f60645a1f2ba0c9e55faf18e1ac8d499fd",
+      "routes.rou.xml": "18057e8a80e69b3313121bd4aa4a2e7ae4919a7916219d01274318db7a17dca9"
     }
   },
   "incoming_lanes": [

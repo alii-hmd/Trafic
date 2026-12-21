@@ -1,0 +1,126 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\scenarios\\connected_corridor\\baseline\\seed-1",
+  "wall_clock_s": 15.344000000040978,
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 8527.0,
+    "co2_total_mg": 31929354.22283666,
+    "fuel_total_mg": 10351176.660745423,
+    "co_total_mg": 86960.89209799729,
+    "nox_total_mg": 11737.544580066122,
+    "mean_halting_vehicles": 9.474444444444444,
+    "mean_vehicles_present": 20.41777777777778,
+    "arrived_vehicles": 456,
+    "departed_vehicles": 426,
+    "unfinished_vehicles": 30,
+    "mean_waiting_s_per_arrival": 18.69956140350877
+  },
+  "provenance": {
+    "sumocfg": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\sumo\\connected_corridor\\connected_corridor.sumocfg",
+    "seed": 1,
+    "sumo_version": "Eclipse SUMO sumo 1.28.0",
+    "files_sha256": {
+      "connected_corridor.sumocfg": "62b53cfa941f1b7831ad90c44bcca4777400da311d1a9733ade44d1925a69117",
+      "routes.rou.xml": "b799a17e454a617474039d9db74d15fb331678a30e873e4120e53924c20ee154",
+      "connected_corridor.edg.xml": "1fc776c55f4314c26f2fe1def120e2e5bb366572790f21337450644dd57c6248",
+      "connected_corridor.net.xml": "4df6b9144cdfaa6d62def5df136a194289d516e9ebe397c3fe016ccf5e3c1cc1",
+      "connected_corridor.nod.xml": "3892d952a3bb0296ddecf2e8d3fabda6c3cc8aacfed2621a09f1fd6263998612",
+      "connected_corridor.tll.xml": "326a4e3614caad774be9506a18953c3885ac446f4dfb1f80943c0941baf505b4",
+      "gui-settings.xml": "61ed26cd8c94db5edde30869a8fa113053fc843473137ff8b7af138d41f6ceaa"
+    }
+  },
+  "incoming_lanes": [
+    "j1_north_in_0",
+    "j1_north_in_1",
+    "j1_east_in_0",
+    "j1_east_in_1",
+    "j1_south_in_0",
+    "j1_south_in_1",
+    "j1_west_in_0",
+    "j1_west_in_1",
+    "j2_north_in_0",
+    "j2_north_in_1",
+    "j2_east_in_0",
+    "j2_east_in_1",
+    "j2_south_in_0",
+    "j2_south_in_1",
+    "j2_west_in_0",
+    "j2_west_in_1"
+  ],
+  "step_length_s": 1.0,
+  "junction_ids": [
+    "j1_center",
+    "j2_center"
+  ],
+  "junctions": {
+    "j1_center": {
+      "incoming_lanes": [
+        "j1_north_in_0",
+        "j1_north_in_1",
+        "j1_east_in_0",
+        "j1_east_in_1",
+        "j1_south_in_0",
+        "j1_south_in_1",
+        "j1_west_in_0",
+        "j1_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 4232.0,
+        "co2_total_mg": 15817478.6803931,
+        "fuel_total_mg": 5127867.383115877,
+        "co_total_mg": 43319.644821687,
+        "nox_total_mg": 5815.815104469839,
+        "mean_halting_vehicles": 4.702222222222222,
+        "mean_vehicles_present": 10.154444444444444,
+        "arrived_vehicles": 339,
+        "departed_vehicles": 331,
+        "unfinished_vehicles": 8,
+        "mean_waiting_s_per_arrival": 12.483775811209439
+      }
+    },
+    "j2_center": {
+      "incoming_lanes": [
+        "j2_north_in_0",
+        "j2_north_in_1",
+        "j2_east_in_0",
+        "j2_east_in_1",
+        "j2_south_in_0",
+        "j2_south_in_1",
+        "j2_west_in_0",
+        "j2_west_in_1"
+      ],
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 4295.0,
+        "co2_total_mg": 16111875.542443559,
+        "fuel_total_mg": 5223309.277629547,
+        "co_total_mg": 43641.247276310285,
+        "nox_total_mg": 5921.729475596282,
+        "mean_halting_vehicles": 4.772222222222222,
+        "mean_vehicles_present": 10.263333333333334,
+        "arrived_vehicles": 337,
+        "departed_vehicles": 332,
+        "unfinished_vehicles": 5,
+        "mean_waiting_s_per_arrival": 12.74480712166172
+      }
+    }
+  },
+  "controller": {
+    "name": "baseline",
+    "type": "static-network",
+    "scenario": "connected_corridor",
+    "program_id": "corridor",
+    "junctions": [
+      "j1_center",
+      "j2_center"
+    ],
+    "steps_requested": null
+  }
+}

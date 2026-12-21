@@ -1,0 +1,90 @@
+# Single-intersection, single-lane sanity-check contract.
+# Only through and right turns are connected (eight explicit signal links).
+# This scenario validates runner/controller wiring; it is NOT matched evidence.
+
+network:
+  net_file: sumo/single_lane/single_lane.net.xml
+  route_file: sumo/single_lane/routes.rou.xml
+  sumocfg: sumo/single_lane/single_lane.sumocfg
+  step_length_s: 1.0
+  lanes_per_arm: 1
+  lane_length_m: 120.0
+  lane_speed_m_s: 13.89
+  vehicle_length_m: 4.5
+  vehicle_min_gap_m: 2.5
+  tls_ids: [center]
+  incoming_lanes:
+    center:
+      north: [north_in_0]
+      east: [east_in_0]
+      south: [south_in_0]
+      west: [west_in_0]
+
+signal:
+  tls_id: center
+  program_id: single_lane
+  cycle_s: 86
+  phases:
+    - index: 0
+      name: NS_GREEN
+      state: "GGrrGGrr"
+      duration_s: 38
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 1
+      name: NS_YELLOW
+      state: "yyrryyrr"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 2
+      name: ALL_RED_NS_EW
+      state: "rrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+    - index: 3
+      name: EW_GREEN
+      state: "rrGGrrGG"
+      duration_s: 38
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 4
+      name: EW_YELLOW
+      state: "rryyrryy"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 5
+      name: ALL_RED_EW_NS
+      state: "rrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+  legal_transitions:
+    - [0, 1]
+    - [1, 2]
+    - [2, 3]
+    - [3, 4]
+    - [4, 5]
+    - [5, 0]
+  phase_groups:
+    NS: [north, south]
+    EW: [east, west]
+  safety:
+    # Clearance intervals are fixed by the network program, not by the actor.
+    min_green_s: 7
+    yellow_s: 3
+    all_red_s: 2
+  link_index_order:
+    north: [0, 1]
+    east: [2, 3]
+    south: [4, 5]
+    west: [6, 7]
+
+controller:
+  gapout:
+    # Passage-gap countdown: a served crossing restarts this timer.
+    min_green_s: 7.0
+    unit_extension_s: 3.0
+    max_green_s: 60.0

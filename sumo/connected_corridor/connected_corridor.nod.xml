@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two signalised junctions joined by one shared arterial node.
+     j1 uses offset 0 s; j2 uses offset 47 s to demonstrate signal progression. -->
+<nodes>
+    <node id="j1_center" x="0" y="0" type="traffic_light"/>
+    <node id="j1_west" x="-150" y="0" type="priority"/>
+    <node id="j1_north" x="0" y="150" type="priority"/>
+    <node id="j1_south" x="0" y="-150" type="priority"/>
+
+    <node id="corridor_link" x="150" y="0" type="priority"/>
+
+    <node id="j2_center" x="300" y="0" type="traffic_light"/>
+    <node id="j2_north" x="300" y="150" type="priority"/>
+    <node id="j2_south" x="300" y="-150" type="priority"/>
+    <node id="j2_east" x="450" y="0" type="priority"/>
+</nodes>

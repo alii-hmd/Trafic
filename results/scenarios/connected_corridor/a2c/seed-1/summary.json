@@ -1,0 +1,63 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\scenarios\\connected_corridor\\a2c\\seed-1",
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 3730.0,
+    "co2_total_mg": 22295439.919517983,
+    "fuel_total_mg": 7227948.831086884,
+    "co_total_mg": 81673.84295575369,
+    "nox_total_mg": 8170.880465771368,
+    "mean_halting_vehicles": 4.144444444444445,
+    "mean_vehicles_present": 14.594444444444445,
+    "arrived_vehicles": 456,
+    "departed_vehicles": 431,
+    "unfinished_vehicles": 25,
+    "mean_waiting_s_per_arrival": 8.179824561403509
+  },
+  "controller": {
+    "name": "a2c-demo-heuristic",
+    "objective": "multi",
+    "model": null,
+    "scenario": "connected_corridor"
+  },
+  "junctions": {
+    "j1_center": {
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 1864.0,
+        "co2_total_mg": 11103970.934839398,
+        "fuel_total_mg": 3599791.617318842,
+        "co_total_mg": 40701.474786992425,
+        "nox_total_mg": 4066.80663401854,
+        "mean_halting_vehicles": 2.071111111111111,
+        "mean_vehicles_present": 7.301111111111111,
+        "arrived_vehicles": 339,
+        "departed_vehicles": 333,
+        "unfinished_vehicles": 6,
+        "mean_waiting_s_per_arrival": 5.498525073746313
+      }
+    },
+    "j2_center": {
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 900,
+        "simulated_s": 900.0,
+        "waiting_total_s": 1866.0,
+        "co2_total_mg": 11191468.984678585,
+        "fuel_total_mg": 3628157.2137680417,
+        "co_total_mg": 40972.36816876127,
+        "nox_total_mg": 4104.073831752828,
+        "mean_halting_vehicles": 2.0733333333333333,
+        "mean_vehicles_present": 7.293333333333333,
+        "arrived_vehicles": 339,
+        "departed_vehicles": 332,
+        "unfinished_vehicles": 7,
+        "mean_waiting_s_per_arrival": 5.504424778761062
+      }
+    }
+  }
+}

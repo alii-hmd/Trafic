@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Eight links: two per arm. GGrrGGrr serves north and south together.
+     Yellow and all-red preserve the same legal order as the matched scenario. -->
+<tlLogics>
+    <tlLogic id="center" type="static" programID="single_lane" offset="0">
+        <phase duration="38" state="GGrrGGrr" minDur="7" maxDur="60" name="NS_GREEN"/>
+        <phase duration="3" state="yyrryyrr" minDur="3" maxDur="3" name="NS_YELLOW"/>
+        <phase duration="2" state="rrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_NS_EW"/>
+        <phase duration="38" state="rrGGrrGG" minDur="7" maxDur="60" name="EW_GREEN"/>
+        <phase duration="3" state="rryyrryy" minDur="3" maxDur="3" name="EW_YELLOW"/>
+        <phase duration="2" state="rrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_EW_NS"/>
+    </tlLogic>
+</tlLogics>

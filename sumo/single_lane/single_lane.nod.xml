@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Minimal four-arm sanity check: exactly one incoming lane per arm.
+     The eight-link signal states are ordered north, east, south, west. -->
+<nodes>
+    <node id="center" x="0" y="0" type="traffic_light"/>
+    <node id="north" x="0" y="120" type="priority"/>
+    <node id="east" x="120" y="0" type="priority"/>
+    <node id="south" x="0" y="-120" type="priority"/>
+    <node id="west" x="-120" y="0" type="priority"/>
+</nodes>

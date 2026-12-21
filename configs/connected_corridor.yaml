@@ -1,0 +1,111 @@
+# Coupled two-intersection corridor contract.
+# The shared corridor_link joins j1_east_* to j2_west_* in both directions, so
+# through trips see both signals. The network program gives j2 a fixed 47 s
+# offset; controllers that reinstall their own program override that offset.
+# Results from this scenario belong under results/scenarios/ and are never used
+# as matched core comparison evidence.
+
+network:
+  net_file: sumo/connected_corridor/connected_corridor.net.xml
+  route_file: sumo/connected_corridor/routes.rou.xml
+  sumocfg: sumo/connected_corridor/connected_corridor.sumocfg
+  step_length_s: 1.0
+  lanes_per_arm: 2
+  lane_length_m: 139.60
+  lane_speed_m_s: 13.89
+  vehicle_length_m: 4.5
+  vehicle_min_gap_m: 2.5
+  tls_ids: [j1_center, j2_center]
+  incoming_lanes:
+    j1_center:
+      north: [j1_north_in_0, j1_north_in_1]
+      east: [j1_east_in_0, j1_east_in_1]
+      south: [j1_south_in_0, j1_south_in_1]
+      west: [j1_west_in_0, j1_west_in_1]
+    j2_center:
+      north: [j2_north_in_0, j2_north_in_1]
+      east: [j2_east_in_0, j2_east_in_1]
+      south: [j2_south_in_0, j2_south_in_1]
+      west: [j2_west_in_0, j2_west_in_1]
+  outgoing_edges:
+    j1_center:
+      north: j1_north_out
+      east: j1_east_out
+      south: j1_south_out
+      west: j1_west_out
+    j2_center:
+      north: j2_north_out
+      east: j2_east_out
+      south: j2_south_out
+      west: j2_west_out
+
+signal:
+  program_id: corridor
+  cycle_s: 94
+  network_offset_s:
+    j1_center: 0
+    j2_center: 47
+  phases:
+    - index: 0
+      name: NS_GREEN
+      state: "GGGgrrrrGGGgrrrr"
+      duration_s: 42
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 1
+      name: NS_YELLOW
+      state: "yyyyrrrryyyyrrrr"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 2
+      name: ALL_RED_NS_EW
+      state: "rrrrrrrrrrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+    - index: 3
+      name: EW_GREEN
+      state: "rrrrGGGgrrrrGGGg"
+      duration_s: 42
+      min_duration_s: 7
+      max_duration_s: 60
+    - index: 4
+      name: EW_YELLOW
+      state: "rrrryyyyrrrryyyy"
+      duration_s: 3
+      min_duration_s: 3
+      max_duration_s: 3
+    - index: 5
+      name: ALL_RED_EW_NS
+      state: "rrrrrrrrrrrrrrrr"
+      duration_s: 2
+      min_duration_s: 2
+      max_duration_s: 2
+  legal_transitions:
+    - [0, 1]
+    - [1, 2]
+    - [2, 3]
+    - [3, 4]
+    - [4, 5]
+    - [5, 0]
+  phase_groups:
+    NS: [north, south]
+    EW: [east, west]
+  safety:
+    min_green_s: 7
+    yellow_s: 3
+    all_red_s: 2
+  link_index_order:
+    north: [0, 1, 2, 3]
+    east: [4, 5, 6, 7]
+    south: [8, 9, 10, 11]
+    west: [12, 13, 14, 15]
+  permissive_links: [3, 11, 15]
+
+controller:
+  gapout:
+    # A served actuation restarts this passage-gap countdown.
+    min_green_s: 7.0
+    unit_extension_s: 3.0
+    max_green_s: 60.0

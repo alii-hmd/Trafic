@@ -84,6 +84,10 @@ def main() -> int:
         "--end", str(args.steps),
         "--quit-on-end", "true",
     ]
+    gui_settings = ROOT / network["route_file"]
+    gui_settings = (ROOT / network["sumocfg"]).parent / "gui-settings.xml"
+    if gui_settings.is_file():
+        sumo_options.extend(["--gui-settings-file", str(gui_settings)])
     if args.window_size:
         sumo_options.extend(["--window-size", args.window_size])
 

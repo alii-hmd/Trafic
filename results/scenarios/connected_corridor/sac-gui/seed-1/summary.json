@@ -1,0 +1,71 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\scenarios\\connected_corridor\\sac-gui\\seed-1",
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 300,
+    "simulated_s": 300.0,
+    "waiting_total_s": 1116.0,
+    "co2_total_mg": 7334333.486809627,
+    "fuel_total_mg": 2377713.50930583,
+    "co_total_mg": 27737.530395845875,
+    "nox_total_mg": 2681.4594094292215,
+    "mean_halting_vehicles": 3.72,
+    "mean_vehicles_present": 14.343333333333334,
+    "arrived_vehicles": 162,
+    "departed_vehicles": 132,
+    "unfinished_vehicles": 30,
+    "mean_waiting_s_per_arrival": 6.888888888888889
+  },
+  "controller": {
+    "name": "sac-gui",
+    "type": "rl-scaffold",
+    "scenario": "connected_corridor",
+    "program_id": "corridor",
+    "junctions": [
+      "j1_center",
+      "j2_center"
+    ],
+    "steps_requested": 300,
+    "delay_ms": 50,
+    "objective": "multi",
+    "model": null
+  },
+  "junctions": {
+    "j1_center": {
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 300,
+        "simulated_s": 300.0,
+        "waiting_total_s": 568.0,
+        "co2_total_mg": 3675016.0586035307,
+        "fuel_total_mg": 1191401.1203486556,
+        "co_total_mg": 14035.802307762604,
+        "nox_total_mg": 1340.1298007183875,
+        "mean_halting_vehicles": 1.8933333333333333,
+        "mean_vehicles_present": 7.196666666666666,
+        "arrived_vehicles": 116,
+        "departed_vehicles": 107,
+        "unfinished_vehicles": 9,
+        "mean_waiting_s_per_arrival": 4.896551724137931
+      }
+    },
+    "j2_center": {
+      "metrics": {
+        "step_length_s": 1.0,
+        "steps": 300,
+        "simulated_s": 300.0,
+        "waiting_total_s": 548.0,
+        "co2_total_mg": 3659317.428206096,
+        "fuel_total_mg": 1186312.3889571745,
+        "co_total_mg": 13701.728088083271,
+        "nox_total_mg": 1341.3296087108338,
+        "mean_halting_vehicles": 1.8266666666666667,
+        "mean_vehicles_present": 7.1466666666666665,
+        "arrived_vehicles": 116,
+        "departed_vehicles": 108,
+        "unfinished_vehicles": 8,
+        "mean_waiting_s_per_arrival": 4.724137931034483
+      }
+    }
+  }
+}

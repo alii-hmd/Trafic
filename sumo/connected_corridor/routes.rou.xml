@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Coupled demand for two signalised junctions on one arterial.
+     West-to-east and east-to-west movements pass through both traffic lights;
+     the remaining arms use the corridor where their turn requires it. This is a
+     wiring and progression scenario, not matched comparison evidence. -->
+<routes>
+    <vType id="passenger" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89" guiShape="passenger"/>
+
+    <route id="j1_north_through" edges="j1_north_in j1_south_out"/>
+    <route id="j1_north_left" edges="j1_north_in j1_east_out j2_west_in j2_east_out"/>
+    <route id="j1_north_right" edges="j1_north_in j1_west_out"/>
+    <route id="j1_south_through" edges="j1_south_in j1_north_out"/>
+    <route id="j1_south_left" edges="j1_south_in j1_west_out"/>
+    <route id="j1_south_right" edges="j1_south_in j1_east_out j2_west_in j2_east_out"/>
+    <route id="j1_west_through" edges="j1_west_in j1_east_out j2_west_in j2_east_out"/>
+    <route id="j1_west_left" edges="j1_west_in j1_east_out j2_west_in j2_north_out"/>
+    <route id="j1_west_right" edges="j1_west_in j1_east_out j2_west_in j2_south_out"/>
+
+    <route id="j2_east_through" edges="j2_east_in j2_west_out j1_east_in j1_west_out"/>
+    <route id="j2_east_left" edges="j2_east_in j2_west_out j1_east_in j1_south_out"/>
+    <route id="j2_east_right" edges="j2_east_in j2_west_out j1_east_in j1_north_out"/>
+    <route id="j2_north_through" edges="j2_north_in j2_south_out"/>
+    <route id="j2_north_left" edges="j2_north_in j2_east_out"/>
+    <route id="j2_north_right" edges="j2_north_in j2_west_out j1_east_in j1_west_out"/>
+    <route id="j2_south_through" edges="j2_south_in j2_north_out"/>
+    <route id="j2_south_left" edges="j2_south_in j2_west_out j1_east_in j1_west_out"/>
+    <route id="j2_south_right" edges="j2_south_in j2_east_out"/>
+
+    <flow id="flow_j1_north_through" type="passenger" route="j1_north_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j1_north_left" type="passenger" route="j1_north_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j1_north_right" type="passenger" route="j1_north_right" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j1_south_through" type="passenger" route="j1_south_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j1_south_left" type="passenger" route="j1_south_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j1_south_right" type="passenger" route="j1_south_right" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j1_west_through" type="passenger" route="j1_west_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j1_west_left" type="passenger" route="j1_west_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j1_west_right" type="passenger" route="j1_west_right" begin="0" end="900" vehsPerHour="75"/>
+
+    <flow id="flow_j2_east_through" type="passenger" route="j2_east_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j2_east_left" type="passenger" route="j2_east_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j2_east_right" type="passenger" route="j2_east_right" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j2_north_through" type="passenger" route="j2_north_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j2_north_left" type="passenger" route="j2_north_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j2_north_right" type="passenger" route="j2_north_right" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j2_south_through" type="passenger" route="j2_south_through" begin="0" end="900" vehsPerHour="150"/>
+    <flow id="flow_j2_south_left" type="passenger" route="j2_south_left" begin="0" end="900" vehsPerHour="75"/>
+    <flow id="flow_j2_south_right" type="passenger" route="j2_south_right" begin="0" end="900" vehsPerHour="75"/>
+</routes>

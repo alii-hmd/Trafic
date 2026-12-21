@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One explicit phase program per traffic light. Both programs are identical
+     to the isolated baseline so controllers can be compared per junction. -->
+<tlLogics>
+    <tlLogic id="j1_center" type="static" programID="thesis" offset="0">
+        <phase duration="42" state="GGGgrrrrGGGgrrrr" minDur="7" maxDur="60" name="NS_GREEN"/>
+        <phase duration="3" state="yyyyrrrryyyyrrrr" minDur="3" maxDur="3" name="NS_YELLOW"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_NS_EW"/>
+        <phase duration="42" state="rrrrGGGgrrrrGGGg" minDur="7" maxDur="60" name="EW_GREEN"/>
+        <phase duration="3" state="rrrryyyyrrrryyyy" minDur="3" maxDur="3" name="EW_YELLOW"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_EW_NS"/>
+    </tlLogic>
+    <tlLogic id="j2_center" type="static" programID="thesis" offset="0">
+        <phase duration="42" state="GGGgrrrrGGGgrrrr" minDur="7" maxDur="60" name="NS_GREEN"/>
+        <phase duration="3" state="yyyyrrrryyyyrrrr" minDur="3" maxDur="3" name="NS_YELLOW"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_NS_EW"/>
+        <phase duration="42" state="rrrrGGGgrrrrGGGg" minDur="7" maxDur="60" name="EW_GREEN"/>
+        <phase duration="3" state="rrrryyyyrrrryyyy" minDur="3" maxDur="3" name="EW_YELLOW"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrr" minDur="2" maxDur="2" name="ALL_RED_EW_NS"/>
+    </tlLogic>
+</tlLogics>

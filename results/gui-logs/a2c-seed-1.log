@@ -1,0 +1,46 @@
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 300,
+  "simulated_s": 300.0,
+  "waiting_total_s": 521.0,
+  "co2_total_mg": 3496429.948006934,
+  "fuel_total_mg": 1133505.052781136,
+  "co_total_mg": 12882.140371616975,
+  "nox_total_mg": 1267.6048724705688,
+  "mean_halting_vehicles": 1.7366666666666666,
+  "mean_vehicles_present": 6.803333333333334,
+  "arrived_vehicles": 108,
+  "departed_vehicles": 94,
+  "unfinished_vehicles": 14,
+  "mean_waiting_s_per_arrival": 4.824074074074074
+}
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\evaluation\a2c-demo\nominal\seed-1/steps.csv
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\evaluation\a2c-demo\nominal\seed-1/summary.json
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 300,
+  "simulated_s": 300.0,
+  "waiting_total_s": 4269.0,
+  "co2_total_mg": 16963410.666035783,
+  "fuel_total_mg": 5499344.646497004,
+  "co_total_mg": 44208.75765788473,
+  "nox_total_mg": 6044.95881584239,
+  "mean_halting_vehicles": 14.23,
+  "mean_vehicles_present": 28.636666666666667,
+  "arrived_vehicles": 240,
+  "departed_vehicles": 167,
+  "unfinished_vehicles": 73,
+  "mean_waiting_s_per_arrival": 17.7875
+}
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\evaluation\a2c-demo\nominal\seed-1/steps.csv
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\evaluation\a2c-demo\nominal\seed-1/summary.json
+Traceback (most recent call last):
+  File "C:\Users\thinkpad\Desktop\Master PFE\Trafic\scripts\run_a2c_gui.py", line 131, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\thinkpad\Desktop\Master PFE\Trafic\scripts\run_a2c_gui.py", line 108, in main
+    metrics, _ = run_episode_train(traci, config, agent, timing, train=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_episode_train() missing 1 required positional argument: 'objective'

@@ -1,10 +1,6 @@
 # Adaptive Multi-Objective Actor-Critic Traffic Signal Control
 
-Master's thesis project. One isolated four-arm intersection in SUMO/TraCI, three controllers compared under a matched protocol:
-
-1. Webster calibrated fixed-time control
-2. Actor-critic with fixed reward weights
-3. Actor-critic with Queue/CO2/Fuel EMA-Softmax weighting (QCF-ESW)
+Master's thesis project. SUMO/TraCI intersections under a matched protocol. Implemented so far: a fixed-program baseline, Webster calibrated fixed-time, Python gap-out actuated control (two independent intersections), and an A2C demo scaffold (`scripts/run_a2c.py`). Planned next: full A2C training (fixed weights) and QCF-ESW adaptive weighting.
 
 Schedule and task tracking live in GitHub issues. Weekly milestones carry the deadlines.
 
@@ -24,6 +20,7 @@ SUMO 1.28.0 comes from the `eclipse-sumo` wheel pinned in `requirements.txt`, so
 ```sh
 python scripts/check_sumo.py                  # environment report
 python sumo/isolated/build_network.py         # rebuild sumo/isolated/intersection.net.xml
+python sumo/multi/build_network.py            # rebuild sumo/multi/two_intersections.net.xml
 python scripts/demo_traci.py                  # 100 step headless session
 python scripts/demo_traci_gui.py              # 300 step session in sumo-gui
 python scripts/demo_traci_gui_slow.py         # 150 step slow session in a small window
@@ -33,6 +30,17 @@ python scripts/run_baseline.py                # fixed-program baseline episode
 python scripts/run_webster.py                 # Webster fixed-time episode
 python scripts/run_webster.py --dry-run       # print the plan without running
 python scripts/run_webster_gui.py             # Webster episode in sumo-gui
+python scripts/run_gapout.py --dry-run        # print gap-out timing without running
+python scripts/run_gapout.py --seed 1         # two intersections, gap-out control
+python scripts/run_gapout_gui.py              # watch it in sumo-gui (300 steps)
+python scripts/run_a2c.py                     # A2C demo (heuristic actuated policy)
+python scripts/run_a2c_gui.py                 # watch A2C demo in sumo-gui
+python scripts/run_a2c.py --train --episodes 5  # tiny A2C training (needs torch)
+python scripts/run_ppo.py                     # PPO demo/eval (heuristic if no model)
+python scripts/run_ppo_gui.py                 # watch PPO in sumo-gui
+python scripts/run_a3c.py                     # A3C info/stub (not fully implemented)
+python scripts/dashboard.py                   # CLI menu
+pip install streamlit && streamlit run dashboard_web.py  # browser dashboard
 python -m pytest                              # unit tests
 ```
 
@@ -40,9 +48,10 @@ python -m pytest                              # unit tests
 
 ```text
 configs/              network, controller, training and experiment configuration
-sumo/isolated/        network sources, generated network, routes, sumocfg
+sumo/isolated/        single-intersection network sources, generated network, routes, sumocfg
+sumo/multi/           two-intersection network sources, generated network, routes, sumocfg
 src/env/              TraCI lifecycle, observations, actions, phase safety
-src/controllers/      Webster fixed-time, fixed-weight A2C, adaptive-weight A2C
+src/controllers/      Webster fixed-time, gap-out actuated, fixed-weight A2C, adaptive-weight A2C
 src/rewards/          metric normalization and weighting rules
 src/evaluation/       runners, aggregation, uncertainty, plots
 scripts/              setup checks, demand generation, train and evaluate commands
@@ -54,7 +63,7 @@ results/              small tables and figures
 
 ## Data flow
 
-`sumo/isolated` defines the network and demand. `src/evaluation/runner.py` drives a SUMO episode and writes per-step telemetry plus an episode summary under `results/`. `src/evaluation/metrics.py` owns metric semantics and is the only place where units are converted.
+`sumo/isolated` and `sumo/multi` define the networks and demand. `src/evaluation/runner.py` drives a SUMO episode and writes per-step telemetry plus an episode summary under `results/`. For multi-junction runs the CSV has a `junction` column with one `ALL` aggregate row per step, and the summary has a `junctions` block next to the network-wide totals. `src/evaluation/metrics.py` owns metric semantics and is the only place where units are converted.
 
 The full layer map, component contracts and coding conventions are in [`notes/architecture.md`](notes/architecture.md).
 

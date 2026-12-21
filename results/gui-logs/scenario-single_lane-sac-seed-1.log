@@ -1,0 +1,20 @@
+no trained model found, using heuristic fallback
+ Retrying in 1 seconds
+{
+  "step_length_s": 1.0,
+  "steps": 300,
+  "simulated_s": 300.0,
+  "waiting_total_s": 451.0,
+  "co2_total_mg": 2970534.8125191675,
+  "fuel_total_mg": 963011.4174713487,
+  "co_total_mg": 11007.972561858869,
+  "nox_total_mg": 1044.607410094596,
+  "mean_halting_vehicles": 1.5033333333333334,
+  "mean_vehicles_present": 4.946666666666666,
+  "arrived_vehicles": 84,
+  "departed_vehicles": 74,
+  "unfinished_vehicles": 10,
+  "mean_waiting_s_per_arrival": 5.369047619047619
+}
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\single_lane\sac-gui\seed-4\steps.csv
+written: C:\Users\thinkpad\Desktop\Master PFE\Trafic\results\scenarios\single_lane\sac-gui\seed-4\summary.json

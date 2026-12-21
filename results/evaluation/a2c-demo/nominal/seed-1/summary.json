@@ -1,0 +1,25 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\Trafic\\results\\evaluation\\a2c-demo\\nominal\\seed-1",
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 300,
+    "simulated_s": 300.0,
+    "waiting_total_s": 4269.0,
+    "co2_total_mg": 16963410.666035783,
+    "fuel_total_mg": 5499344.646497004,
+    "co_total_mg": 44208.75765788473,
+    "nox_total_mg": 6044.95881584239,
+    "mean_halting_vehicles": 14.23,
+    "mean_vehicles_present": 28.636666666666667,
+    "arrived_vehicles": 240,
+    "departed_vehicles": 167,
+    "unfinished_vehicles": 73,
+    "mean_waiting_s_per_arrival": 17.7875
+  },
+  "controller": {
+    "name": "a2c-gui-heuristic",
+    "model": null,
+    "steps_requested": 300,
+    "delay_ms": 50
+  }
+}

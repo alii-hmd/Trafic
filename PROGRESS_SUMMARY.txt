@@ -1,0 +1,445 @@
+================================================================================
+GRADUATION PROJECT - PROGRESS SUMMARY AND COMPLETE REFERENCE LIST
+Project: Adaptive Multi-Objective Actor-Critic Traffic Signal Control
+Type: Master's thesis (PFE), repository "a2c-tsc-thesis"
+Compiled: 19 December 2026
+================================================================================
+
+HOW THIS DOCUMENT WAS PREPARED
+--------------------------------
+This summary was produced by reading the project itself: README.md, REFERENCES.md,
+notes/ (architecture, workflow, algorithm specifications, week-01 checkpoint,
+output schema), writing/thesis/chapters/04-implementation.md, the controller and
+evaluation source code, all summary.json artifacts under results/, the complete
+Git history and working-tree status, and the full text of
+references/ARTICLE_REFERENCE.pdf (7 pages; text extracted with pypdf). Section 2
+contains every reference found in that PDF plus the references recorded elsewhere
+in the repository. Section 3 reconstructs progress from the first commit to the
+current state; dated entries after 15 November are based on file modification
+times and artifacts because they are not yet commits.
+
+
+================================================================================
+1. WHAT THE PROJECT IS
+================================================================================
+Goal: study and implement adaptive traffic signal control with actor-critic
+reinforcement learning, compared against classical controllers under a matched
+SUMO/TraCI protocol. The long-term design is an A2C controller with adaptive
+multi-objective reward weighting (QCF-ESW), evaluated on matched intersections.
+
+Implemented scope today:
+  - SUMO 1.28.0 from the pinned "eclipse-sumo" wheel (no system SUMO needed);
+    cross-platform environment resolution in src/sumo_env.py.
+  - One isolated four-arm intersection (sumo/isolated) and two independent
+    four-arm intersections (sumo/multi), both reproducible from XML sources.
+  - Controllers: fixed-program baseline, Webster fixed-time, Python gap-out
+    actuated control, minimal synchronous A2C, minimal clipped PPO, and an A3C
+    information stub (not implemented).
+  - A common evaluation runner with per-step telemetry, provenance (seed, SUMO
+    version, SHA-256 of config/network/routes), and multi-junction metrics.
+  - CLI and Streamlit dashboards to launch runs and inspect results.
+  - Thesis Chapter 4 draft (sections 4.1-4.5) written from measured artifacts.
+
+Still planned (per README.md): full A2C training with fixed weights, QCF-ESW
+adaptive weighting, calibration of Webster parameters, additional seeds and
+demand levels, tripinfo-based travel time/time loss, and uncertainty analysis.
+
+Environment pinned in requirements*.txt: NumPy 2.5.4, pandas 2.3.3, PyYAML 6.0.3,
+matplotlib 3.11.2, eclipse-sumo/sumo-data 1.28.0, pytest 9.2.0, torch 2.15.0.
+The week-01 checkpoint records Python 3.14.9; the current local interpreter used
+to extract the PDF was Python 3.12.7.
+
+
+================================================================================
+2. REFERENCES (COMPLETE)
+================================================================================
+
+2.1 PRIMARY SUPPLIED PAPER (references/ARTICLE_REFERENCE.pdf)
+------------------------------------------------------------
+Mesbah, M., Lamouik, I., Sabri, A., & Yahyaouy, A. "Actor-Critic Methods for
+Multi-agent Traffic Signal Control: A Decade of Progress (2015-2025)."
+In Y. Farhaoui et al. (Eds.), ICAISE 2025, Lecture Notes in Networks and Systems
+(LNNS) 2160, pp. 407-413. Springer Nature Switzerland AG, 2027.
+DOI: 10.1007/978-3-032-28094-7_44.
+Faculty of Sciences Dhar el Mahraz, Sidi Mohamed Ben Abdellah University, Fez,
+Morocco. Keywords: RL, Actor-Critic, Multi-Agent Systems, Adaptive Traffic
+Signal Control.
+
+This survey is the main algorithmic reference of the project: it motivates the
+actor-critic choice, defines A2C/A3C/PPO/SAC/DDPG/TD3, compares state/action
+/reward design and coordination (independent learning vs. CTDE), and supplies
+the 23 bibliography entries reproduced below.
+
+2.2 ALL 23 REFERENCES FROM THE SUPPLIED PDF (verbatim bibliographic data)
+-------------------------------------------------------------------------
+[1]  Schrank, D., Eisele, B., Lomax, T., et al.: Urban mobility report 2019
+     (2019).                                                     [context]
+[2]  Hunt, P.B., Robertson, D.I., Bretherton, R.D.: SCOOT - a traffic
+     responsive method of coordinating signals. Monograph LR 1014 (1981).
+                                                          [classical baseline]
+[3]  Sutton, R.S., Barto, A.G.: Reinforcement learning: an introduction,
+     vol. 1998. MIT Press Cambridge (1998).               [RL/algorithm core]
+[4]  Abdulhai, B., Pringle, R., Karakoulas, G.J.: Reinforcement learning for
+     true adaptive traffic signal control. J. Transp. Eng. 129(3), 278-285
+     (2003).                                        [RL for TSC; Q-learning]
+[5]  Van Der Pol, E., Oliehoek, F.A.: Coordinated deep reinforcement learners
+     for traffic light control. In: Proc. NIPS, Inference and Control of
+     Multi-Agent Systems (2016).            [coordinated deep RL; DQN/MA baseline]
+[6]  Mnih, V., Kavukcuoglu, K., Silver, D., et al.: Human-level control through
+     deep reinforcement learning. Nature 518(7540), 529-533 (2015). [DQN]
+[7]  Mnih, V., Badia, A.P., Mirza, M., et al.: Asynchronous methods for deep
+     reinforcement learning. In: International Conference on Machine Learning,
+     pp. 1928-1937, PMLR (2016).            [A3C / advantage actor-critic core]
+[8]  Haarnoja, T., Zhou, A., Abbeel, P.: Soft actor-critic: off-policy maximum
+     entropy deep reinforcement learning with a stochastic actor. In: ICML,
+     pp. 1861-1870 (2018).                                            [SAC]
+[9]  Lillicrap, T.P., Hunt, J.J., Pritzel, A., et al.: Continuous control with
+     deep reinforcement learning. arXiv preprint arXiv:1509.02971 (2015).
+                                                                    [DDPG]
+[10] Schulman, J., Wolski, F., Dhariwal, P.: Proximal policy optimization
+     algorithms. arXiv:1707.06347 (2017).                             [PPO]
+[11] Fujimoto, S., Hoof, H., Meger, D.: Addressing function approximation error
+     in actor-critic methods. In: ICML, pp. 1587-1596 (2018).          [TD3]
+[12] Chu, T., Wang, J., Codeca, L., et al.: Multi-agent deep reinforcement
+     learning for large-scale traffic signal control. IEEE Trans. Intell.
+     Transp. Syst. 20, 1086-1095 (2019).            [multi-agent TSC baseline]
+[13] Damadam, S., Zourbakhsh, M., Javidan, R., et al.: An intelligent IoT based
+     traffic light management system: deep reinforcement learning. Smart
+     Cities 5(4), 1293-1311 (2022).                [A2C + IoT; delay/throughput]
+[14] Zhu, R., Ding, W., Wu, S., et al.: Auto-learning communication reinforcement
+     learning for multi-intersection traffic light control. Knowledge-Based
+     Systems 275, 110696 (2023).                   [A2C + learned communication]
+[15] Trinh, H.T., Bae, S.H., Tan, Q.D.: Improving traffic efficiency in a road
+     network by adopting decentralised multi-agent reinforcement learning and
+     smart navigation. Promet-Traffic & Transportation 35(5), 755-771 (2023).
+                                                   [decentralised A2C + routing]
+[16] Foerster, J., Farquhar, G., et al.: Counterfactual Multi-Agent Policy
+     Gradients. arXiv:1705.08926 (2017).     [counterfactual multi-agent PG/COMA]
+[17] Goel, H., Zhang, Y., Damani, M., et al.: Sociallight: Distributed
+     cooperation learning towards network-wide traffic signal control.
+     arXiv:2305.16145 (2023).        [A3C-style, local critics, counterfactual]
+[18] Ge, H., Gao, D., Sun, L., et al.: Multi-agent transfer reinforcement
+     learning with multi-view encoder for adaptive traffic signal control.
+     IEEE Trans. Intell. Transp. Syst. 23(8), 12572-12587 (2021).
+                                             [PPO/SAC hybrid, transfer learning]
+[19] Tewari, U.P., Bidawatka, V., Raveendran, V., et al.: Intelligent
+     coordination among multiple traffic intersections using multi-agent
+     reinforcement learning. arXiv:1912.03851 (2019).
+                                        [asynchronous actor-critic with LSTM]
+[20] Huang, H., Hu, Z., Lu, Z., et al.: Network-scale traffic signal control via
+     multiagent reinforcement learning with deep spatiotemporal attentive
+     network. IEEE Trans. Cybernetics 53(1), 262-274 (2021). [PPO + attention]
+[21] Li, Z., Yu, H., Zhang, G., et al.: Network-wide traffic signal control
+     optimization using a multi-agent deep reinforcement learning.
+     Transp. Res. Part C: Emerging Technologies 125, 103059 (2021).
+                                                   [CTDE multi-agent DDPG]
+[22] Maske, H., Chu, T., Kalabic, U.: Control of traffic light timing using
+     decentralized deep reinforcement learning. IFAC-PapersOnLine 53(2),
+     14936-14941 (2020).          [decentralised DDPG, image state, SUMO Monaco]
+[23] Mushtaq, A., Haq, I.U., Sarwar, M.M., et al.: Multi-agent reinforcement
+     learning for traffic flow management of autonomous vehicles. Sensors
+     23(5), 2373 (2023).                       [MA2C / DDPG for connected vehicles]
+
+Algorithm-focused entries (most relevant to this thesis): [3], [4], [5], [7],
+[8], [9], [10], [11], [12], [16], and the application studies [13]-[15],
+[17]-[23]. The paper's Table 1 (p. 411) maps these studies to state
+representation, reward design, coordination/architecture and contribution; the
+project's A2C/PPO implementation follows the "actor = policy, critic = value
+baseline to reduce variance" description in section 2 of the survey.
+
+2.3 REFERENCES RECORDED IN REFERENCES.md (repository)
+------------------------------------------------------
+- Webster, F. V. (1958). Traffic Signal Settings. Road Research Technical
+  Paper 39, HMSO, London.                     [Webster fixed-time algorithm]
+- Eclipse SUMO Documentation and TraCI API (SUMO 1.28.0).
+  https://sumo.dlr.de/docs/                    [simulation and unit semantics]
+- Mnih, V., Badia, A. P., Mirza, M., Graves, A., Lillicrap, T., Harley, T.,
+  Silver, D., & Kavukcuoglu, K. (2016). Asynchronous Methods for Deep
+  Reinforcement Learning. ICML.                                       [A3C]
+- Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017).
+  Proximal Policy Optimization Algorithms. arXiv:1707.06347.          [PPO]
+- Sutton, R. S., & Barto, A. G. (2018). Reinforcement Learning: An
+  Introduction (2nd ed.). MIT Press.                [actor-critic background]
+The file explicitly points to references/ARTICLE_REFERENCE.pdf for the exact
+bibliography of the supplied paper.
+
+2.4 ALGORITHM SOURCES IN THE PROJECT NOTES
+------------------------------------------
+- notes/algorithms/webster.md: Webster, F. V. (1958), as above. Only the cycle
+  length C0 = (1.5 L + 5)/(1 - Y) and proportional green split
+  g_i = (y_i/Y)(C - L) are used; Webster's delay formula is explicitly not used.
+- notes/algorithms/gapout.md: passage-gap (unit-extension) actuated control
+  implemented in Python; no external paper is cited there; SUMO's native
+  type="actuated" is deliberately avoided so A2C and gap-out share the same
+  TraCI hooks.
+- notes/algorithms/metrics.md: emission and speed units verified against the
+  docstrings of the installed SUMO 1.28.0 TraCI modules (traci/_lane.py and
+  traci/_vehicle.py); waiting time accumulated from the halt condition because
+  TraCI getWaitingTime resets when a vehicle moves.
+- SUMO 1.28.0 documentation: https://sumo.dlr.de/docs/ (network building with
+  netconvert, TraCI, sumo-gui, emission model).
+
+2.5 INTERNAL DOCUMENTS USED AS EVIDENCE
+---------------------------------------
+README.md; notes/architecture.md; notes/workflow.md; notes/experiments/
+week-01-checkpoint.md; notes/experiments/output-schema.md;
+results/week-01/baseline-report.md; writing/thesis/chapters/04-implementation.md;
+all results/evaluation/*/*/seed-1/summary.json files; Git commit log and status.
+
+
+================================================================================
+3. PROGRESS FROM THE BEGINNING TO THE CURRENT STATE
+================================================================================
+
+3.1 PHASE 1 - FIRST COMMITS: ENVIRONMENT, NETWORK, BASELINE (14-15 Nov 2026)
+---------------------------------------------------------------------------
+Eight commits exist in Git (all by Abdi Djilali, dates +0100):
+
+  f45212a 2026-11-14 08:01  Set up SUMO environment, isolated intersection and
+                            fixed-program baseline
+  c834160 2026-11-14 08:08  Add week 1 analysis notes, metric fixes and
+                            baseline report
+  e190060 2026-11-14 08:19  Add GUI TraCI demo and record it in the week 1
+                            checkpoint
+  086e240 2026-11-14 08:27  Add slow, small and large GUI demo presets
+  c888cfd 2026-11-14 08:41  Install SUMO from the eclipse-sumo wheel and use it
+                            by default
+  5a6fc6d 2026-11-14 09:54  Document the code structure and fix the
+                            incoming-lane observation boundary
+  be0e78a 2026-11-15 13:47  Add a Webster runner that installs the plan in SUMO
+  edded98 2026-11-15 14:29  Add a Webster SUMO GUI runner   <-- current HEAD
+
+Work completed in this phase:
+  - Declarative network sources (.nod/.edg/.tll.xml), reproducible build with
+    netconvert (timestamp header removed for byte-identical rebuilds), 900 s
+    demand with 300 veh/h per arm and teleporting disabled.
+  - Fixed signal program "thesis": 94 s cycle, 6 phases (42/3/2/42/3/2 s),
+    legal transitions 0->1->2->3->4->5->0, 16 link indices, permissive left
+    turns 3, 11, 15, safety bounds min green 7 s / yellow 3 s / all-red 2 s.
+  - TraCI lifecycle in src/evaluation/runner.py and semantics in
+    src/evaluation/metrics.py; fixed CSV schema and provenance in summary.json.
+  - Pure Webster module (WebsterConfig, WebsterPlan, compute_plan), TLS program
+    builder/installer in src/env/tls.py, and runners applying the plan at
+    runtime without editing the network file.
+  - Headless and GUI demo scripts, signal-program trace, baseline report,
+    week-01 checkpoint, Chapter 4 draft, architecture and workflow notes.
+  - Tracking set up in GitHub (private repository
+    https://github.com/abdi130w/a2c-tsc-thesis, project board "Thesis" #1,
+    labels research/implementation/experiment/writing, Week 1 milestone due
+    20 November 2026).
+
+Week 1 gate (14-20 Nov) - recorded as PASSED on its declared scope:
+  - Environment check exit 0; 100-step headless TraCI session; 300-step GUI
+    session; slow (150 steps, 200 ms, 720x480) and large (600 steps, 50 ms,
+    1600x900) GUI presets; 300 s signal trace matching the declared program
+    over 3 cycles; 900 s baseline run; unit tests (checkpoint records 14 passed).
+  - Baseline seed 1: 304 arrived, 292 departed, 12 unfinished; waiting 3692 s
+    (12.14 s/veh); throughput 1168 veh/h; CO2 14.305 kg, fuel 4.637 kg,
+    CO 41.172 g, NOx 5.241 g; mean halted 4.10 veh, mean present 8.90 veh.
+  - Open items accepted: one seed/one demand (no uncertainty), Webster
+    saturation flow 1800 veh/h and lost time 12 s are placeholders, waiting
+    differs from tripinfo, single passenger vehicle type, minor SUMO GUI/font
+    diagnostics; MDP and phase-safety state machine deferred to week 2.
+
+3.2 PHASE 2 - TWO INTERSECTIONS AND ACTUATED CONTROL (29 Nov 2026)
+-----------------------------------------------------------------
+Not committed; dates below are file modification times.
+  - sumo/multi/: two independent junctions j1_center and j2_center with their
+    own nodes/edges/signal programs, routes, sumocfg and build_network.py.
+    No edge connects them, so each has independent demand and controller.
+  - configs/two_intersections.yaml: per-junction incoming lanes and tls ids,
+    shared signal facts, gap-out timing.
+  - src/evaluation/runner.py extended: "junctions" mapping, one EpisodeMetrics
+    per traffic light, "junction" column in steps.csv plus an ALL aggregate row,
+    "junctions" block in summary.json, and on_step hooks after every
+    simulationStep.
+  - src/controllers/gapout.py: pure gap_out_decision (min green floor, max green
+    switch, expired passage gap), crossed_arms detection from lane transitions
+    (no detector file), GapOutController.install/on_step with legal successors
+    through yellow and all-red, one controller instance per junction.
+  - scripts/run_gapout.py and tests/test_gapout.py (11 tests).
+  - notes/algorithms/gapout.md and updated output-schema.md and architecture.md
+    (architecture now lists 8 Webster + 7 metrics + 4 TLS + 11 gap-out tests).
+  - Results: results/evaluation/gapout/two-intersections/seed-1 (900 s):
+    arrived 608, departed 588, unfinished 20; waiting 3436 s (5.65 s/veh);
+    j1_center: waiting 1761 s, 62 gap-outs, 0 max-outs, 129 extensions,
+    mean green 8.58 s; j2_center: waiting 1675 s, 65 gap-outs, 0 max-outs,
+    109 extensions, mean green 7.94 s.
+
+3.3 PHASE 3 - GUI PRESENTATION AND A2C SCAFFOLD (6-7 Dec 2026)
+-------------------------------------------------------------
+  - sumo/isolated/gui-settings.xml and sumo/multi/gui-settings.xml; GUI runners
+    updated (demo_traci_gui.py, run_webster_gui.py, run_gapout_gui.py).
+  - GUI results: results/evaluation/webster-gui/nominal/seed-1 (300 s, 50 ms
+    delay: waiting 511 s, 108 arrived/94 departed/14 unfinished) and
+    results/evaluation/gapout-gui/two-intersections/seed-1 (300 s, 150 ms:
+    waiting 3639 s, 368/260/108, 18 gap-outs per junction, mean green ~10.8 s).
+  - Route files for isolated and multi scenarios revised; networks rebuilt;
+    baseline, Webster and gap-out headless results regenerated on 6 Dec.
+    Webster headless (900 s, seed 1): cycle 40 s, greens NS/EW 14 s; waiting
+    1810 s (5.95 s/veh), 304/294/10, CO2 10.281 kg, fuel 3.333 kg,
+    mean halted 2.01 veh.
+  - src/controllers/a2c_agent.py: A2CConfig (state_dim 4, hidden 32, gamma 0.99,
+    lr 3e-4, seed 42), ActorCritic with Tanh MLP actor (softmax over 2 discrete
+    actions), linear critic, Categorical sampling and actor/critic loss.
+  - scripts/run_a2c.py: actuated-style MDP on the isolated intersection.
+    State = [min(q_NS/20, 2), min(q_EW/20, 2), normalized elapsed green past
+    min-green, passage-gap extension remaining]; actions = keep green / end
+    green (end only allowed after min green; max green forces a switch);
+    reward = -waiting_increment - 1e-6*CO2 - 1e-7*fuel. Training loop with
+    discounted returns, Adam updates and model save to results/a2c_model.pt;
+    evaluation loads a saved model or falls back to the gap-out heuristic.
+  - scripts/run_a2c_gui.py, scripts/dashboard.py (dependency-free CLI menu to
+    run all controllers and a quick comparison), A2C results:
+    a2c-demo (900 s, seed 1, heuristic: no trained model): waiting 1734 s
+    (5.70 s/veh), 304/294/10, mean halted 1.93, CO2 10.682 kg;
+    a2c-gui (300 s, heuristic): waiting 4269 s, 240/167/73.
+
+3.4 PHASE 4 - REFERENCES, PPO, A3C STUB AND DASHBOARDS (12-13 Dec 2026)
+-----------------------------------------------------------------------
+  - references/ARTICLE_REFERENCE.pdf (supplied 7-page actor-critic survey) and
+    REFERENCES.md created, pointing to the PDF and listing Webster, SUMO, A3C,
+    PPO and Sutton & Barto.
+  - src/controllers/ppo_agent.py: clipped PPO (clip_eps 0.2, 4 epochs, entropy
+    bonus 0.01, same 4-dim state/2-action network, gamma 0.99, lr 3e-4).
+  - scripts/run_ppo.py: same MDP/reward as A2C, synchronous per-episode update
+    with normalized advantages; model saved to results/ppo_model.pt; eval falls
+    back to the heuristic. scripts/run_ppo_gui.py added.
+  - scripts/run_a3c.py: deliberate information stub (exit 1) explaining that
+    true A3C needs parallel workers, shared gradients and TraCI port handling;
+    recommendation is to use synchronous A2C/PPO in this minimal codebase.
+  - dashboard_web.py: Streamlit dashboard with "Run experiments" and "View
+    statistics" tabs (launches baseline/webster/gapout/a2c/ppo/a3c scripts,
+    builds networks, auto-detects latest summary.json, plots waiting increment).
+  - README.md rewritten with setup, commands, layout and reproducibility rules.
+  - results/evaluation/ppo-demo/nominal/seed-1 (900 s, seed 1, heuristic: no
+    trained model): waiting 1734 s (5.70 s/veh), 304/294/10 - numerically
+    identical to a2c-demo because both fall back to the same gap-out heuristic.
+
+3.5 CURRENT STATE (19 Dec 2026)
+-------------------------------
+  - HEAD is still edded98 (15 Nov); all later work is STAGED BUT NOT COMMITTED:
+    "git status --porcelain" shows 48 changed files (A/M in the index column),
+    and "git diff --cached --stat" reports 10,444 insertions and 60 deletions.
+  - journal_rotavap.csv is a rotavap temperature log (temps_s, temperature_C,
+    refroidissement) staged in the same batch; it
+    appears unrelated to the thesis and should be reviewed before committing.
+  - No trained .pt model exists yet, so A2C and PPO evaluation artifacts are
+    heuristic demonstrations, not learned policies.
+  - src/rewards/ is still empty; QCF-ESW adaptive weighting is not implemented.
+
+
+================================================================================
+4. CURRENT IMPLEMENTATION INVENTORY
+================================================================================
+Networks and configuration
+  sumo/isolated/*         one junction "center"; 8 incoming lanes, 2 per arm;
+                          139.60 m lanes at 13.89 m/s; 12 flows (300 veh/h/arm)
+  sumo/multi/*            two independent junctions, identical demand
+  configs/intersection.yaml, configs/two_intersections.yaml
+                          network facts, phases, groups, transitions, safety,
+                          Webster settings and controller timing
+
+Controllers and agents
+  src/controllers/webster.py   fixed plan; C0=(1.5L+5)/(1-Y); greens by y_i/Y;
+                               clipped and rebalanced; explicit fallbacks
+  src/controllers/gapout.py    passage-gap state machine; min 7 s, extension 3 s,
+                               max 60 s; actuations from stop-line crossings
+  src/controllers/a2c_agent.py small actor-critic; 2 discrete actions
+  src/controllers/ppo_agent.py clipped PPO variant with entropy term
+  scripts/run_a3c.py           documentation stub, not an implementation
+
+Evaluation
+  src/evaluation/runner.py  TraCI episode, per-step sampling, on_start/on_step
+                            hooks, multi-junction aggregation, provenance
+  src/evaluation/metrics.py frozen StepMetrics, halted-based waiting, emission
+                            rate integration, arrived/departed accounting
+  results/                  week-01 baseline and evaluation artifacts
+
+Tools
+  scripts/check_sumo.py, build_network.py, demo_traci*.py,
+  trace_signal_program.py, run_baseline.py, run_webster.py, run_gapout.py,
+  run_a2c.py, run_ppo.py, run_a3c.py, *_gui.py, dashboard.py, dashboard_web.py
+
+Tests
+  tests/test_webster.py (8), test_metrics.py (7), test_tls.py (4),
+  test_gapout.py (11); run with "python -m pytest" (pytest.ini pythonpath = .,
+  testpaths = tests, addopts = -q). The week-01 checkpoint recorded 14 passing
+  before the gap-out tests were added.
+
+
+================================================================================
+5. RESULTS ON DISK - COMPARABLE NUMBERS AND CAVEATS
+================================================================================
+Headless, 900 s, seed 1, nominal demand (the comparable set):
+
+  Controller        Arrived Departed Unfinished Waiting(s) s/veh Halted CO2(kg)
+  ---------------------------------------------------------------------------
+  fixed baseline      304      292       12       3692     12.14  4.10  14.305
+  Webster (C=40 s)    304      294       10       1810      5.95  2.01  10.281
+  gap-out (2 junc.)   608      588       20       3436      5.65  3.82  21.523
+  A2C demo (heurist.) 304      294       10       1734      5.70  1.93  10.682
+  PPO demo (heurist.) 304      294       10       1734      5.70  1.93  10.682
+
+Notes on these numbers:
+  - The headless baseline and Webster summaries share the same routes hash
+    (18057e8a...) and network hash (8ffe1665...), so their comparison is
+    matched. The gap-out run covers two junctions, so its totals are roughly
+    double; compare it per junction (j1 5.79 s/veh, j2 5.51 s/veh).
+  - A2C/PPO demo summaries contain no provenance block (no seed, SUMO version
+    or file hashes) and their controller field says "a2c-demo-heuristic" /
+    "ppo-heuristic". They are demonstrations of the wiring, not trained results.
+  - results/week-01/baseline-report.md lists older SHA-256 hashes than the
+    current results/week-01/seed-1/summary.json; re-verify during the week-7
+    reproducibility audit.
+  - GUI runs are only 300 s and use different route hashes; their waiting
+    totals (Webster 511 s, gap-out 3639 s, A2C 4269 s) must not be compared
+    with the 900 s headless runs.
+
+Reporting rules already fixed in the project: unfinished vehicles are always
+reported, normalization scales are fitted on calibration demand and frozen,
+raw outputs stay outside Git under results/raw/, and no result is reported
+without its artifact on disk.
+
+
+================================================================================
+6. OPEN WORK / NEXT STEPS
+================================================================================
+  1. Commit the 48 staged files as a named milestone (and decide what to do
+     with the unrelated journal_rotavap.csv).
+  2. Train A2C for real (--train --episodes N) and verify that evaluation loads
+     results/a2c_model.pt; likewise for PPO; then compare learned policies
+     against the heuristic, Webster and fixed baselines with matched hashes.
+  3. Implement QCF-ESW adaptive multi-objective weighting in src/rewards/ and
+     the fixed-weight A2C variant promised in README.md.
+  4. Calibrate Webster saturation flow (1800 veh/h) and lost time (12 s) on a
+     designated calibration run before final results.
+  5. Add multiple seeds and demand levels, then attach uncertainty statements;
+     extend to a connected corridor if multi-agent coordination is in scope.
+  6. Add tripinfo-based travel time/time loss and a geometric queue measure.
+  7. Restore full provenance (seed, SUMO version, hashes) for A2C/PPO/GUI
+     summaries, and resolve the baseline-report hash discrepancy.
+  8. Keep A3C as a documented stub unless parallel workers are implemented;
+     the supplied survey ([7], [17], [19]) is the reference for that extension.
+  9. Insert the 23 PDF references and the Webster/SUMO sources into the thesis
+     bibliography; Chapter 4 currently covers only sections 4.1-4.5.
+
+
+================================================================================
+7. QUICK FILE INDEX
+================================================================================
+README.md                                  commands, layout, rules
+REFERENCES.md                              short reference list + PDF pointer
+PROGRESS_SUMMARY.txt                       this document
+references/ARTICLE_REFERENCE.pdf           supplied survey (23 references)
+notes/architecture.md                      layer map and component contracts
+notes/workflow.md                          GitHub tracking and milestones
+notes/algorithms/*.md                      Webster, gap-out, metric semantics
+notes/experiments/week-01-checkpoint.md     week 1 gate and evidence
+notes/experiments/output-schema.md         CSV/JSON schema
+writing/thesis/chapters/04-implementation.md   thesis Chapter 4 draft
+results/week-01/                           baseline report and first artifacts
+results/evaluation/                        baseline/Webster/gapout/A2C/PPO runs
+src/controllers/, src/evaluation/, src/env/    implementation
+scripts/                                   entry points and dashboards
+================================================================================

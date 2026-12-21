@@ -54,6 +54,9 @@ def run_demo(
         "--end", str(steps),
         "--quit-on-end", "true",
     ]
+    gui_settings = Path(sumocfg).parent / "gui-settings.xml"
+    if gui_settings.is_file():
+        command.extend(["--gui-settings-file", str(gui_settings)])
     if window_size:
         command.extend(["--window-size", window_size])
 

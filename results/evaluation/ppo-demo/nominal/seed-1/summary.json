@@ -1,0 +1,23 @@
+{
+  "out_dir": "C:\\Users\\thinkpad\\Desktop\\Master PFE\\a2c-tsc-thesis\\results\\evaluation\\ppo-demo\\nominal\\seed-1",
+  "metrics": {
+    "step_length_s": 1.0,
+    "steps": 900,
+    "simulated_s": 900.0,
+    "waiting_total_s": 1734.0,
+    "co2_total_mg": 10681870.597663142,
+    "fuel_total_mg": 3462946.073382971,
+    "co_total_mg": 38930.28305876153,
+    "nox_total_mg": 3870.506269929601,
+    "mean_halting_vehicles": 1.9266666666666667,
+    "mean_vehicles_present": 6.7444444444444445,
+    "arrived_vehicles": 304,
+    "departed_vehicles": 294,
+    "unfinished_vehicles": 10,
+    "mean_waiting_s_per_arrival": 5.703947368421052
+  },
+  "controller": {
+    "name": "ppo-heuristic",
+    "model": null
+  }
+}
